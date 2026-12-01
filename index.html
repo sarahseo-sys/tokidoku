@@ -161,6 +161,12 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .acct .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .acct .btns button,.acct .who button{white-space:nowrap;flex:none;min-height:44px;border-radius:12px;background:#fff;box-shadow:0 2px 0 #0002;font-size:16px;padding:0 12px}
 .acct .btns button.main{background:var(--carrot);color:#fff}
+.useb{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 8px;margin:0 0 8px!important;line-height:1.3}.useb b{color:var(--carrot)}.useb small{font-size:13px;color:var(--soft)}
+.modal.use{position:relative;max-width:420px;max-height:94vh;overflow-y:auto;text-align:left}.modal.use h2{text-align:center;margin-bottom:8px}
+.usesum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.usesum div{background:#f6efe4;border-radius:12px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.45}.usesum b{display:block;font-size:22px;color:var(--carrot)}
+.uselist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.uselist li{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #eadfce;border-radius:10px;padding:8px 10px;font-size:15px}.uselist li span:last-child{white-space:nowrap;color:#b3392f}.uselist .dt{color:var(--soft);font-size:13px;margin-right:6px}
+.usenote{font-size:14px;color:var(--soft);margin:8px 0 0}
+.inst{margin-top:8px;text-align:center}.inst .act{min-height:40px;width:100%;font-size:16px}.inst p{font-size:14px;margin:6px 0 0;color:#5a4130}
 .patb{display:block;width:100%;margin:8px 0 2px;min-height:44px;border-radius:12px;background:#f6efe4;color:var(--ink);font-size:15px;border:2px solid transparent}
 .patb[aria-pressed=true]{border-color:var(--carrot);background:#fff1e2}
 .btn2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}.btn2 .act{white-space:nowrap;padding:0 8px;font-size:15px}
@@ -382,6 +388,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
     <li><b>별</b> 100단계에서 모아요 (꾸미기·정답 보기)</li>
     <li><b>당근</b> 오늘의 퍼즐에서 받아요 (단계 열기)</li>
   </ul>
+  <div class="inst" id="instBox" hidden><button class="act" id="installBtn" type="button">📲 앱처럼 설치하기</button><p id="instNote" hidden>Safari 아래쪽 공유 버튼(네모에 위쪽 화살표)을 누르고<br><b>홈 화면에 추가</b>를 골라요.</p></div>
   <div class="howBtns"><button class="act" id="hideHowBtn" type="button">다시 보지 않기</button><button class="act main" id="startBtn">시작하기</button></div>
 </div></div>
 
@@ -398,7 +405,8 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   <h2 id="skinTitle">스킨 바꾸기</h2>
   <h3>테마</h3>
   <div class="thg" id="thg"></div>
-  <h3>토끼 꾸미기 <small id="starInfo" style="font-family:'Gowun Dodum';font-size:14px;color:var(--soft)"></small></h3>
+  <h3>토끼 꾸미기</h3>
+  <button class="patb useb" id="starInfo" type="button" aria-label="보유 별과 당근, 사용내역 보기"></button>
   <div class="otg" id="otg"></div>
   <button class="patb" id="patBtn" type="button" aria-pressed="false">칸 무늬 진하게 (색 구분이 어려울 때)</button>
   <div class="starhelp">
@@ -409,6 +417,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
       <li class="ol">실수하거나 도움을 받지 않고 완성하면 별 1개 추가</li>
     </ul>
     <p>같은 단계에서 받은 별은<br>가장 많이 받은 기록만 반영돼요.</p>
+    <p>옷은 쓴 별과 상관없이,<br>지금까지 모은 별 기준으로 열려요.</p>
     <p class="ol" style="margin-top:4px">당근은 <b>오늘의 퍼즐</b>을 풀면 하루에 1개 받을 수 있어요.</p>
     <p class="ol">잠긴 도전 단계는 <b>당근 1개</b>로 열 수 있어요.</p>
   </div>
@@ -482,6 +491,12 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   <div class="btn2"><button class="act" id="shareBtn" type="button">결과 공유하기</button><button class="act" id="closeWin">판 보기</button></div>
 </div></div>
 
+<div class="overlay" id="useOv"><div class="modal use" role="dialog" aria-labelledby="useTitle">
+  <button class="howClose" id="useClose" aria-label="사용내역 닫기">✕</button>
+  <h2 id="useTitle">사용내역</h2>
+  <div id="useBody"></div>
+</div></div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -497,12 +512,13 @@ let mode='practice',stage=1,checks=0,mistakes=0;
 const TARGET={5:120,6:180,7:300,8:420};
 const fmt=x=>`${x/60|0}:${String(x%60).padStart(2,'0')}`;
 let prog={open:1,stars:{}};
-try{const p=JSON.parse(localStorage.getItem('tk_prog')||'null');if(p&&!p.v100){p.v100=1;if(p.best)for(const k in p.best)if(k[0]==='c')delete p.best[k]}if(p&&p.open>=1)prog={open:Math.min(NST,p.open),stars:p.stars||{},best:p.best||{},extra:p.extra||[],spent:p.spent||0,starSpent:p.starSpent||0}}catch(e){}
+try{const p=JSON.parse(localStorage.getItem('tk_prog')||'null');if(p&&!p.v100){p.v100=1;if(p.best)for(const k in p.best)if(k[0]==='c')delete p.best[k]}if(p&&p.open>=1)prog={open:Math.min(NST,p.open),stars:p.stars||{},best:p.best||{},extra:p.extra||[],spent:p.spent||0,starSpent:p.starSpent||0,log:Array.isArray(p.log)?p.log:[]}}catch(e){}
 const UNLOCK_COST=1;
 const GIVE_COST=1;
 const totalStarsEarned=()=>Object.values(prog.stars).reduce((a,b)=>a+b,0);
 const walletStars=()=>Math.max(0,totalStarsEarned()-(prog.starSpent|0));
 const isOpen=k=>k>=1&&k<=NST&&(k<=prog.open||(prog.extra||[]).includes(k));
+const logUse=(k,why)=>{(prog.log=prog.log||[]).push({d:todayKey(),k,why});if(prog.log.length>60)prog.log.splice(0,prog.log.length-60)};
 const walletCarrots=()=>Math.max(0,Object.keys(daily.done).length-(daily.spent||0));
 const saveProg=()=>{try{prog.v100=1;localStorage.setItem('tk_prog',JSON.stringify(prog))}catch(e){}};
 const SAVE='tk_cur100';
@@ -965,7 +981,7 @@ function checkAnswer(){
 function giveUp(){
   if(!P||won||walletStars()<GIVE_COST)return;
   armInvite();
-  prog.starSpent=(prog.starSpent|0)+GIVE_COST;saveProg();
+  prog.starSpent=(prog.starSpent|0)+GIVE_COST;logUse('star',(mode==='challenge'?stage+'단계':mode==='daily'?'오늘의 퍼즐':'연습 게임')+' 정답 보기');saveProg();
   const had=new Set(rabbits().filter(([r,c])=>P.sol[r]===c).map(K));
   cells=range(N).map(r=>range(N).map(c=>P.sol[r]===c?2:0));
   won=true;clearInterval(timer);clearTimeout(hlTimer);if(mode==='challenge')clearCur();
@@ -1069,7 +1085,7 @@ function askUnlock(k){
 }
 $('askYes').addEventListener('click',()=>{
   if(walletCarrots()<UNLOCK_COST||isOpen(askK))return;
-  daily.spent=(daily.spent||0)+UNLOCK_COST;saveDaily();(prog.extra=prog.extra||[]).push(askK);saveProg();sfx('win');
+  daily.spent=(daily.spent||0)+UNLOCK_COST;saveDaily();(prog.extra=prog.extra||[]).push(askK);logUse('carrot',askK+'단계 열기');saveProg();sfx('win');
   $('askOv').classList.remove('on');$('stageOv').classList.remove('on');goStage(askK);say(`당근 ${UNLOCK_COST}개로 <b>${askK}단계</b>를 열었어요!`);
 });
 $('askNo').addEventListener('click',()=>{sfx('click');$('askOv').classList.remove('on')});
@@ -1317,13 +1333,39 @@ function applySkin(save){
 }
 function openSkin(){
   $('patBtn').setAttribute('aria-pressed',patStrong);
-  const tot=totalStars();$('starInfo').textContent=`모은 별 ${tot}개 · 쓸 수 있는 별 ${walletStars()}개`;
+  const tot=totalStars();
   $('thg').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="th" data-t="${k}" aria-pressed="${skin.theme===k}"><i style="background:${t.sw[0]};border-color:${t.sw[1]}"></i>${t.name}</button>`).join('');
-  const stp=totalStamps();$('starInfo').textContent=`모은 별 ${tot} · 쓸 별 ${walletStars()} · 당근 ${stp}`;
+  const stp=totalStamps();$('starInfo').innerHTML=`<span>⭐ 보유 별 <b>${walletStars()}</b> · 🥕 보유 당근 <b>${walletCarrots()}</b></span><small>사용내역 보기 ›</small>`;
   $('otg').innerHTML=OUTFITS.map(([k,n,need,kind])=>{const unit=kind==='stamp'?'당근':'별',ok=(kind==='stamp'?stp:tot)>=need;return `<button class="ot" data-o="${k}" aria-pressed="${skin.outfit===k}" ${ok?'':'disabled data-lock="1"'} aria-label="${n}${ok?'':`, ${unit} ${need}개에 열려요`}">${rabbitSVG({acc:k==='auto'?TH().acc:k})}${n}<small>${ok?(need?`${unit} ${need}개`:'처음부터'):`${unit} ${need}개`}</small></button>`}).join('');
   $('skinOv').classList.add('on');
 }
 $('skinBtn').addEventListener('click',()=>{initAudio();sfx('click');openSkin()});
+function openUse(){
+  const log=(prog.log||[]).slice().reverse(),sl=log.filter(x=>x.k==='star'),cl=log.filter(x=>x.k==='carrot');
+  const sE=totalStarsEarned(),sS=prog.starSpent|0,cE=totalStamps(),cS=daily.spent||0;
+  const oldS=Math.max(0,sS-sl.length),oldC=Math.max(0,cS-cl.length);
+  const row=x=>`<li><span><span class="dt">${+x.d.slice(5,7)}/${+x.d.slice(8,10)}</span>${x.why}</span><span>${x.k==='star'?'별':'당근'} -1</span></li>`;
+  let h=`<div class="usesum"><div>⭐ 별<b>${walletStars()}</b>모은 ${sE} · 쓴 ${sS}</div><div>🥕 당근<b>${walletCarrots()}</b>모은 ${cE} · 쓴 ${cS}</div></div>`;
+  h+=log.length||oldS||oldC?`<ul class="uselist">${log.map(row).join('')}${oldS?`<li><span>이전에 쓴 별 (날짜 기록 없음)</span><span>별 -${oldS}</span></li>`:''}${oldC?`<li><span>이전에 쓴 당근 (날짜 기록 없음)</span><span>당근 -${oldC}</span></li>`:''}</ul>`:'<p class="usenote" style="text-align:center">아직 쓴 별이나 당근이 없어요.</p>';
+  h+='<p class="usenote">별은 정답 보기에, 당근은 100단계 열기에 써요. 쓴 별과 당근은 돌려받을 수 없어요.</p>';
+  $('useBody').innerHTML=h;$('useOv').classList.add('on');
+}
+$('starInfo').addEventListener('click',()=>{sfx('click');openUse()});
+$('useClose').addEventListener('click',()=>{sfx('click');$('useOv').classList.remove('on')});
+$('useOv').addEventListener('click',e=>{if(e.target.id==='useOv')$('useOv').classList.remove('on')});
+// 앱처럼 설치
+let deferredInstall=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function syncInstall(){$('instBox').hidden=isStandalone()||!(deferredInstall||isIOS)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;syncInstall()});
+addEventListener('appinstalled',()=>{deferredInstall=null;syncInstall()});
+$('installBtn').addEventListener('click',async()=>{
+  initAudio();sfx('click');
+  if(deferredInstall){const d=deferredInstall;deferredInstall=null;try{d.prompt();await d.userChoice}catch(e){}syncInstall()}
+  else $('instNote').hidden=!$('instNote').hidden;
+});
+syncInstall();
 $('skinClose').addEventListener('click',()=>{sfx('click');$('skinOv').classList.remove('on')});
 $('skinOv').addEventListener('click',e=>{if(e.target.id==='skinOv')$('skinOv').classList.remove('on')});
 $('patBtn').addEventListener('click',()=>{patStrong=!patStrong;try{localStorage.setItem('tk_pat',patStrong?'1':'0')}catch(e){}sfx('click');$('patBtn').setAttribute('aria-pressed',patStrong);if(P)render()});
