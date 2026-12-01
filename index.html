@@ -119,7 +119,9 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .help{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#fffaf2;color:var(--carrot);font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 3px 0 #0005;z-index:3}
 .help:hover,.skinb:hover,.iconb:hover{background:#fff}
 .iconb{position:absolute;top:10px;width:44px;height:44px;border-radius:50%;background:#fffaf2;color:var(--carrot);display:grid;place-items:center;box-shadow:0 3px 0 #0005;z-index:3}
-#musicBtn{left:62px}#sfxBtn{right:62px}
+#musicBtn{left:62px}#appBtn{right:62px}
+#appBtn .emo{font-size:21px;line-height:1}#appBtn .shr{display:none}#appBtn.inst .emo{display:none}#appBtn.inst .shr{display:block}
+#musicBtn[aria-pressed=false] .wave{display:none}
 .iconb svg{width:22px;height:22px}.iconb .slash{display:none}
 .iconb[aria-pressed=false]{color:#a99c8c}.iconb[aria-pressed=false] .slash{display:inline}
 .skinb{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;background:#fffaf2;color:var(--carrot);display:grid;place-items:center;box-shadow:0 3px 0 #0005;z-index:3}
@@ -144,7 +146,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .ot{border-radius:14px;padding:4px 2px 6px;background:#f1e6d8;font-size:13px;line-height:1.2}
 .ot svg{width:52px;height:52px;display:block;margin:0 auto}
 .ot{position:relative;white-space:nowrap}.ot:disabled{opacity:.6;cursor:default}.ot:disabled::after{content:"🔒";position:absolute;top:4px;right:4px;font-size:14px}.ot small{display:block;font-family:"Gowun Dodum";font-size:12px;color:var(--soft)}
-@media (max-width:600px){.skinb{top:6px;left:6px;width:40px;height:40px}.iconb{top:6px;width:40px;height:40px}#musicBtn{left:52px}#sfxBtn{right:52px}}
+@media (max-width:600px){.skinb{top:6px;left:6px;width:40px;height:40px}.iconb{top:6px;width:40px;height:40px}#musicBtn{left:52px}#appBtn{right:52px}}
 .playrow{display:flex;align-items:center;justify-content:center;gap:6px}
 .lives{flex:none;width:30px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:24px;line-height:1;color:var(--heart);text-shadow:0 2px 0 #0003}
 .lives span.off{color:var(--heartOff)}
@@ -166,7 +168,16 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .usesum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.usesum div{background:#f6efe4;border-radius:12px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.45}.usesum b{display:block;font-size:22px;color:var(--carrot)}
 .uselist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.uselist li{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #eadfce;border-radius:10px;padding:8px 10px;font-size:15px}.uselist li span:last-child{white-space:nowrap;color:#b3392f}.uselist .dt{color:var(--soft);font-size:13px;margin-right:6px}
 .usenote{font-size:14px;color:var(--soft);margin:8px 0 0}
-.inst{margin-top:8px;text-align:center}.inst .act{min-height:40px;width:100%;font-size:16px}.inst p{font-size:14px;margin:6px 0 0;color:#5a4130}
+.modal.sndm{position:relative;max-width:360px;text-align:left}.modal.sndm h2,.modal.ins h2{text-align:center;margin:0 0 12px}
+.allb{display:block;width:100%;min-height:48px;margin-bottom:14px}
+.srow{display:grid;grid-template-columns:72px 56px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:12px 0;font-size:16px}
+.tgl{width:52px;height:30px;border-radius:15px;background:#c9beb0;position:relative;transition:background .2s}.tgl:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tgl[aria-checked=true]{background:#2e8b57}.tgl[aria-checked=true]:after{left:25px}
+.srow input[type=range]{width:100%;height:32px;accent-color:var(--carrot);margin:0}
+.srow output{font-size:14px;color:var(--soft);text-align:right}
+.snote{font-size:14px;color:var(--soft);text-align:center;margin:6px 0 0}
+.modal.ins{position:relative;max-width:360px}.modal.ins p{margin:0 0 10px}.modal.ins .act{display:block;width:100%;margin-top:8px}
+.modal.ins .big{font-size:44px;line-height:1;margin:4px 0 6px}
 .patb{display:block;width:100%;margin:8px 0 2px;min-height:44px;border-radius:12px;background:#f6efe4;color:var(--ink);font-size:15px;border:2px solid transparent}
 .patb[aria-pressed=true]{border-color:var(--carrot);background:#fff1e2}
 .btn2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}.btn2 .act{white-space:nowrap;padding:0 8px;font-size:15px}
@@ -315,8 +326,8 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
   <button class="skinb" id="skinBtn" aria-label="스킨 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-3.5 3.5H15a2 2 0 0 0-1.4 3.4A1.3 1.3 0 0 1 12 21z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="7.8" r="1.3" fill="currentColor"/></svg></button>
-  <button class="iconb" id="musicBtn" aria-pressed="true" aria-label="배경음악" title="배경음악"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="slash" d="M3 3l18 18"/></svg></button>
-  <button class="iconb" id="sfxBtn" aria-pressed="true" aria-label="효과음" title="효과음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="slash" d="M3 3l18 18"/></svg></button>
+  <button class="iconb" id="musicBtn" aria-pressed="true" aria-label="소리 설정" title="소리 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+  <button class="iconb" id="appBtn" aria-label="앱처럼 설치하기" title="앱처럼 설치하기"><span class="emo" aria-hidden="true">📲</span><svg class="shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button>
   <button class="help" id="howBtn" aria-label="도움말: 게임 규칙 보기">?</button>
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <h1>토끼<span>도쿠</span></h1>
@@ -388,7 +399,6 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
     <li><b>별</b> 100단계에서 모아요 (꾸미기·정답 보기)</li>
     <li><b>당근</b> 오늘의 퍼즐에서 받아요 (단계 열기)</li>
   </ul>
-  <div class="inst" id="instBox" hidden><button class="act" id="installBtn" type="button">📲 앱처럼 설치하기</button><p id="instNote" hidden>Safari 아래쪽 공유 버튼(네모에 위쪽 화살표)을 누르고<br><b>홈 화면에 추가</b>를 골라요.</p></div>
   <div class="howBtns"><button class="act" id="hideHowBtn" type="button">다시 보지 않기</button><button class="act main" id="startBtn">시작하기</button></div>
 </div></div>
 
@@ -497,6 +507,21 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   <div id="useBody"></div>
 </div></div>
 
+<div class="overlay" id="sndOv"><div class="modal sndm" role="dialog" aria-labelledby="sndTitle">
+  <button class="howClose" id="sndClose" aria-label="소리 설정 닫기">✕</button>
+  <h2 id="sndTitle">소리 설정</h2>
+  <button class="act main allb" id="allSnd" type="button">모두 끄기</button>
+  <div class="srow"><span>배경음악</span><button class="tgl" id="musSw" role="switch" aria-checked="true" aria-label="배경음악 켜기·끄기"></button><input type="range" id="musVol" min="0" max="100" step="5" aria-label="배경음악 크기"><output id="musOut"></output></div>
+  <div class="srow"><span>효과음</span><button class="tgl" id="sfxSw" role="switch" aria-checked="true" aria-label="효과음 켜기·끄기"></button><input type="range" id="sfxVol" min="0" max="100" step="5" aria-label="효과음 크기"><output id="sfxOut"></output></div>
+</div></div>
+
+<div class="overlay" id="insOv"><div class="modal ins" role="dialog" aria-labelledby="insTitle">
+  <button class="howClose" id="insClose" aria-label="설치 안내 닫기">✕</button>
+  <div class="big" aria-hidden="true">📲</div>
+  <h2 id="insTitle">앱처럼 설치하기</h2>
+  <div id="insBody"></div>
+</div></div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -589,13 +614,15 @@ function rabbitSVG(o={}){
 
 /* ---------- 오디오 ---------- */
 let ac,musicG,sfxG,musicOn=true,sfxOn=true,seqTimer=null,step=0,nextT=0;
-try{musicOn=localStorage.getItem('tk_music')!=='0';sfxOn=localStorage.getItem('tk_sfx')!=='0'}catch(e){}
+let musVol=70,sfxVol=100;
+try{musicOn=localStorage.getItem('tk_music')!=='0';sfxOn=localStorage.getItem('tk_sfx')!=='0';const a=localStorage.getItem('tk_mvol'),b=localStorage.getItem('tk_svol');if(a!==null)musVol=Math.max(0,Math.min(100,+a||0));if(b!==null)sfxVol=Math.max(0,Math.min(100,+b||0))}catch(e){}
+const musGain=()=>musicOn?.5*musVol/100:0,sfxGain=()=>sfxOn?.8*sfxVol/100:0;
 function initAudio(){
   if(ac){if(ac.state==='suspended')ac.resume();return}
   try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   const m=ac.createGain();m.gain.value=.9;m.connect(ac.destination);
-  musicG=ac.createGain();musicG.gain.value=musicOn?.35:0;musicG.connect(m);
-  sfxG=ac.createGain();sfxG.gain.value=sfxOn?.8:0;sfxG.connect(m);
+  musicG=ac.createGain();musicG.gain.value=musGain();musicG.connect(m);
+  sfxG=ac.createGain();sfxG.gain.value=sfxGain();sfxG.connect(m);
   startMusic();
 }
 const hz=n=>440*2**((n-69)/12);
@@ -1110,13 +1137,26 @@ $('retryBtn').addEventListener('click',()=>{sfx('click');$('failOv').classList.r
 $('failOther').addEventListener('click',()=>{sfx('click');$('failOv').classList.remove('on');mode==='challenge'?openStages():mode==='daily'?openCal():newGame();tryInvite()});
 $('failRabbit').innerHTML=rabbitSVG({sleep:true});
 function syncSnd(){
-  $('musicBtn').setAttribute('aria-pressed',musicOn);$('musicBtn').setAttribute('aria-label',musicOn?'배경음악 끄기':'배경음악 켜기');$('musicBtn').title=musicOn?'배경음악 켜짐':'배경음악 꺼짐';
-  $('sfxBtn').setAttribute('aria-pressed',sfxOn);$('sfxBtn').setAttribute('aria-label',sfxOn?'효과음 끄기':'효과음 켜기');$('sfxBtn').title=sfxOn?'효과음 켜짐':'효과음 꺼짐';
-  if(ac){musicG.gain.setTargetAtTime(musicOn?.35:0,ac.currentTime,.1);sfxG.gain.setTargetAtTime(sfxOn?.8:0,ac.currentTime,.05)}
-  try{localStorage.setItem('tk_music',musicOn?'1':'0');localStorage.setItem('tk_sfx',sfxOn?'1':'0')}catch(e){}
+  const any=musicOn||sfxOn,b=$('musicBtn');
+  b.setAttribute('aria-pressed',any);b.title=any?'소리 설정':'소리 설정 (모두 꺼짐)';
+  $('musSw').setAttribute('aria-checked',musicOn);$('sfxSw').setAttribute('aria-checked',sfxOn);
+  $('musVol').value=musVol;$('sfxVol').value=sfxVol;$('musOut').textContent=musVol+'%';$('sfxOut').textContent=sfxVol+'%';
+  $('musVol').disabled=false;$('sfxVol').disabled=false;
+  $('allSnd').textContent=any?'모두 끄기':'모두 켜기';
+  if(ac){musicG.gain.setTargetAtTime(musGain(),ac.currentTime,.1);sfxG.gain.setTargetAtTime(sfxGain(),ac.currentTime,.05)}
+  try{localStorage.setItem('tk_music',musicOn?'1':'0');localStorage.setItem('tk_sfx',sfxOn?'1':'0');localStorage.setItem('tk_mvol',musVol);localStorage.setItem('tk_svol',sfxVol)}catch(e){}
 }
-$('musicBtn').addEventListener('click',()=>{initAudio();musicOn=!musicOn;syncSnd()});
-$('sfxBtn').addEventListener('click',()=>{initAudio();sfxOn=!sfxOn;syncSnd();sfx('click')});
+const closeSnd=()=>$('sndOv').classList.remove('on');
+$('musicBtn').addEventListener('click',()=>{initAudio();syncSnd();$('sndOv').classList.add('on');sfx('click')});
+$('sndClose').addEventListener('click',()=>{sfx('click');closeSnd()});
+$('sndOv').addEventListener('click',e=>{if(e.target.id==='sndOv')closeSnd()});
+$('allSnd').addEventListener('click',()=>{const on=!(musicOn||sfxOn);musicOn=sfxOn=on;if(on&&!musVol)musVol=70;if(on&&!sfxVol)sfxVol=100;syncSnd();sfx('click')});
+$('musSw').addEventListener('click',()=>{musicOn=!musicOn;if(musicOn&&!musVol)musVol=70;syncSnd();sfx('click')});
+$('sfxSw').addEventListener('click',()=>{sfxOn=!sfxOn;if(sfxOn&&!sfxVol)sfxVol=100;syncSnd();sfx('click')});
+let volBeep=0;
+$('musVol').addEventListener('input',e=>{musVol=+e.target.value;musicOn=musVol>0;syncSnd()});
+$('sfxVol').addEventListener('input',e=>{sfxVol=+e.target.value;sfxOn=sfxVol>0;syncSnd();const t=Date.now();if(t-volBeep>180){volBeep=t;sfx('place')}});
+syncSnd();
 const closeHow=()=>{initAudio();sfx('click');$('startOv').classList.remove('on')};
 $('howClose').addEventListener('click',closeHow);
 $('startOv').addEventListener('click',e=>{if(e.target.id==='startOv')closeHow()});
@@ -1353,18 +1393,55 @@ function openUse(){
 $('starInfo').addEventListener('click',()=>{sfx('click');openUse()});
 $('useClose').addEventListener('click',()=>{sfx('click');$('useOv').classList.remove('on')});
 $('useOv').addEventListener('click',e=>{if(e.target.id==='useOv')$('useOv').classList.remove('on')});
-// 앱처럼 설치
+// 앱처럼 설치 / 설치한 앱에서는 공유
 let deferredInstall=null;
+const UA=navigator.userAgent;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function syncInstall(){$('instBox').hidden=isStandalone()||!(deferredInstall||isIOS)}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;syncInstall()});
-addEventListener('appinstalled',()=>{deferredInstall=null;syncInstall()});
-$('installBtn').addEventListener('click',async()=>{
+const isIOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/android/i.test(UA);
+const isKakao=/KAKAOTALK/i.test(UA);
+const isInApp=isKakao||/Instagram|NAVER|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|Whale\/.*inapp|; wv\)/i.test(UA);
+const SITE='https://tokidoku.vercel.app/';
+function syncInstall(){const st=isStandalone(),b=$('appBtn');b.classList.toggle('inst',st);b.setAttribute('aria-label',st?'친구에게 게임 알려주기':'앱처럼 설치하기');b.title=b.getAttribute('aria-label')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+addEventListener('appinstalled',()=>{deferredInstall=null;syncInstall();$('insOv').classList.remove('on');say('설치했어요! 홈 화면에서 토끼도쿠를 열어 보세요')});
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(y){return false}}}
+async function shareApp(){
+  const text='토끼도쿠 같이 해요! 🐰 토끼 집 찾기 퍼즐';
+  if(navigator.share){try{await navigator.share({title:'토끼도쿠',text,url:SITE});return}catch(e){if(e&&e.name==='AbortError')return}}
+  say(await copyText(text+'\n'+SITE)?'게임 주소를 복사했어요! 친구에게 붙여넣어 보내요':'주소를 복사하지 못했어요');
+}
+function openExternal(){
+  if(isKakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(SITE);return}
+  if(isAndroid){location.href='intent://tokidoku.vercel.app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(SITE)+';end';return}
+}
+function showIns(){
+  let h;
+  if(isInApp){
+    h=`<p>${isKakao?'카카오톡':'이 앱'} 안에서는 설치가 안 돼요.<br>${isIOS?'Safari':'Chrome'}에서 열면 설치할 수 있어요.</p>`+
+      (isKakao||isAndroid?`<button class="act main" id="insExt" type="button">${isIOS?'Safari로':'Chrome으로'} 열기</button>`:'')+
+      `<p class="snote" style="margin-top:10px">안 열리면 화면 구석의 <b>⋮</b> 또는 <b>공유</b> 메뉴에서<br><b>다른 브라우저로 열기</b>를 눌러요.</p><button class="act" id="insCopy" type="button">주소 복사하기</button>`;
+  }else if(isIOS){
+    h=`<p>아래쪽(또는 위쪽) <b>공유 버튼</b><br>(네모에 위쪽 화살표)을 누르고<br><b>홈 화면에 추가</b>를 골라요.</p><p class="snote">아이폰은 Safari에서 해야 해요.</p>`;
+  }else if(isAndroid){
+    h=`<p>Chrome 오른쪽 위 <b>⋮</b> 메뉴에서<br><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 골라요.</p><p class="snote">이미 설치했다면 홈 화면에서 토끼도쿠를 열어요.</p>`;
+  }else{
+    h=`<p>Chrome이나 Edge에서 열고<br>주소창 오른쪽의 <b>설치</b> 아이콘을 눌러요.</p><p class="snote">휴대폰이라면 Chrome(안드로이드)이나<br>Safari(아이폰)에서 열어 주세요.</p><button class="act" id="insCopy" type="button">주소 복사하기</button>`;
+  }
+  $('insBody').innerHTML=h;$('insOv').classList.add('on');
+}
+$('appBtn').addEventListener('click',async()=>{
   initAudio();sfx('click');
-  if(deferredInstall){const d=deferredInstall;deferredInstall=null;try{d.prompt();await d.userChoice}catch(e){}syncInstall()}
-  else $('instNote').hidden=!$('instNote').hidden;
+  if(isStandalone())return shareApp();
+  if(deferredInstall){const d=deferredInstall;deferredInstall=null;try{d.prompt();const r=await d.userChoice;if(r&&r.outcome==='accepted')return}catch(e){}}
+  showIns();
 });
+$('insBody').addEventListener('click',async e=>{
+  if(e.target.id==='insExt'){sfx('click');openExternal()}
+  if(e.target.id==='insCopy'){sfx('click');const ok=await copyText(SITE);e.target.textContent=ok?'복사했어요! 브라우저 주소창에 붙여넣어요':'복사 실패'}
+});
+$('insClose').addEventListener('click',()=>{sfx('click');$('insOv').classList.remove('on')});
+$('insOv').addEventListener('click',e=>{if(e.target.id==='insOv')$('insOv').classList.remove('on')});
 syncInstall();
 $('skinClose').addEventListener('click',()=>{sfx('click');$('skinOv').classList.remove('on')});
 $('skinOv').addEventListener('click',e=>{if(e.target.id==='skinOv')$('skinOv').classList.remove('on')});
