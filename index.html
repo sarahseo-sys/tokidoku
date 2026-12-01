@@ -388,6 +388,12 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 @media (max-height:620px){#paneOut .ot svg{width:30px;height:30px}#paneOut .ot{font-size:12px}#paneOut .ot small{font-size:10.5px}.modal.skin>h2{font-size:21px}}
 
 @media (max-height:700px){.modal.skin{height:min(640px,97vh);padding-top:8px}.modal.skin .tabs2{margin-bottom:8px}.modal.skin .tabs2 button{min-height:38px}#paneOut{gap:5px}#paneOut .starhelp{padding:5px 9px}#paneOut .starhelp p{line-height:1.25}}
+
+.hmver{align-self:center;background:transparent!important;border:0!important;box-shadow:none!important;margin-top:2px;min-height:44px;padding:0 14px;color:#cfe3d6;font-size:13px;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+.modal.info{position:relative;max-width:360px}.modal.info h2{margin:0 0 10px}
+.infol{margin:0 0 14px;text-align:left}.infol div{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid #5a413022;font-size:16px}
+.infol dt{color:var(--soft)}.infol dd{margin:0;font-weight:700;color:var(--ink);word-break:break-all;text-align:right}
+.infoask{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px}
 </style>
 </head>
 <body>
@@ -458,6 +464,20 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
     <button type="button" id="hmSkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-3.5 3.5H15a2 2 0 0 0-1.4 3.4A1.3 1.3 0 0 1 12 21z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="7.8" r="1.3" fill="currentColor"/></svg>꾸미기</button>
     <button type="button" id="hmDaily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>오늘의 퍼즐</button>
   </div>
+  <button class="hmver" id="hmInfo" type="button" aria-label="앱 정보"><span id="hmVer"></span> · 앱 정보</button>
+</div></div>
+
+<div class="overlay" id="infoOv"><div class="modal info" role="dialog" aria-labelledby="infoTitle">
+  <button class="howClose" id="infoClose" aria-label="앱 정보 닫기">✕</button>
+  <h2 id="infoTitle">앱 정보</h2>
+  <dl class="infol">
+    <div><dt>앱 이름</dt><dd>토끼도쿠</dd></div>
+    <div><dt>버전</dt><dd id="infoVer"></dd></div>
+    <div><dt>빌드번호</dt><dd id="infoBuild"></dd></div>
+    <div><dt>개발자</dt><dd>sarah</dd></div>
+  </dl>
+  <a class="act main infoask" id="infoAsk" href="https://pf.kakao.com/_xoCaeX/chat" target="_blank" rel="noopener noreferrer">개발자에게 문의하기</a>
+  <p class="snote">카카오톡 채널 채팅으로 이어져요.</p>
 </div></div>
 
 <div class="overlay" id="modeOv"><div class="modal modesel" role="dialog" aria-labelledby="modeTitle">
@@ -1260,7 +1280,7 @@ const closeHow=()=>{initAudio();sfx('click');$('startOv').classList.remove('on')
 $('howClose').addEventListener('click',closeHow);
 $('startOv').addEventListener('click',e=>{if(e.target.id==='startOv')closeHow()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;$('rankOv').classList.remove('on');$('calOv').classList.remove('on');$('skinOv').classList.remove('on');$('modeOv').classList.remove('on');if($('startOv').classList.contains('on'))closeHow();$('stageOv').classList.remove('on')});
-$('startBtn').addEventListener('click',()=>{initAudio();sfx('place');$('startOv').classList.remove('on');if(introPending){introPending=false;goModes()}});
+$('startBtn').addEventListener('click',()=>{initAudio();sfx('place');$('startOv').classList.remove('on');if(introPending){introPending=false;goModes()}else if($('home').classList.contains('on'))goModes()});
 $('nextBtn').addEventListener('click',()=>{sfx('click');$('winOv').classList.remove('on');if(mode==='challenge'){if(stage<NST){stage++;newGame()}else openStages()}else if(mode==='daily')openCal();else newGame();tryInvite()});
 $('closeWin').addEventListener('click',()=>{sfx('click');$('winOv').classList.remove('on')});
 $('winRabbit').innerHTML=rabbitSVG({carrot:true});
@@ -1281,7 +1301,7 @@ $('resumeYes').addEventListener('click',()=>{initAudio();sfx('place');$('resumeO
 $('resumeNo').addEventListener('click',()=>{initAudio();sfx('click');$('resumeOv').classList.remove('on');$('home').classList.remove('on');const k=saved.stage;clearCur();setMode('challenge');if(stage!==k){stage=k;newGame()}});
 if(storedSession())setTimeout(()=>{try{loadSB()}catch(e){}},1200);
 /* ---------- 뒤로 가기 ---------- */
-const BACK_CLOSE=['modeOv','skinOv','calOv','stageOv','rankOv','sndOv','insOv','useOv','askOv','giveOv','winOv'],NO_BACK=['resumeOv','failOv','inviteOv'];
+const BACK_CLOSE=['infoOv','modeOv','skinOv','calOv','stageOv','rankOv','sndOv','insOv','useOv','askOv','giveOv','winOv'],NO_BACK=['resumeOv','failOv','inviteOv'];
 let backArmed=false;
 function armBack(){if(backArmed)return;try{history.pushState({tk:1},'');backArmed=true}catch(e){}}
 try{history.replaceState({tk:0},'')}catch(e){}
@@ -1303,6 +1323,12 @@ function showHome(){initAudio();sfx('click');drawHome();$('home').classList.add(
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){leaveHome();if(mode!==m)setMode(m);else syncCover()}
 $('homeBtn').addEventListener('click',showHome);
+const APP_VER='1.0.0',APP_BUILD='20261202-1';
+$('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
+$('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
+$('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
+$('infoOv').addEventListener('click',e=>{if(e.target.id==='infoOv')$('infoOv').classList.remove('on')});
+$('infoAsk').addEventListener('click',()=>sfx('click'));
 let introPending=false,introDone=false;
 const goModes=()=>$('modeOv').classList.add('on');
 $('hmGo').addEventListener('click',()=>{initAudio();sfx('click');if(!hideHow()&&!introDone){introDone=true;introPending=true;$('startOv').classList.add('on')}else goModes()});
