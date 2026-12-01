@@ -186,6 +186,23 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .tool .tx{font-family:Jua;font-weight:400;font-size:24px;line-height:1;margin-right:2px}
 .tool svg{width:28px;height:28px}
 .tool[aria-pressed=true]{background:var(--toolOn);color:#fff}
+/* 가리개: 시작 버튼을 누를 때까지 판을 덮어요 */
+:root{--cv1:#c8283c;--cv2:#2f8f4e;--cvt:#fff}
+:root[data-skin=spring]{--cv1:#ffc2d6;--cv2:#9ad36a}
+:root[data-skin=ocean]{--cv1:#1a83b5;--cv2:#7fd0f2}
+:root[data-skin=night]{--cv1:#1b1f4b;--cv2:#ffe48f}
+#cover{position:absolute;border-radius:12px;z-index:3;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--cv1)}
+#cover[hidden]{display:none}
+#cover::before,#cover::after{content:"";position:absolute;background:var(--cv2)}
+#cover::before{left:0;right:0;top:41%;height:18%}
+#cover::after{top:0;bottom:0;left:41%;width:18%}
+:root:not([data-skin]) #cover,:root[data-skin=christmas] #cover{background:radial-gradient(circle at 20% 25%,#ffffff33 0 5px,transparent 6px) 0 0/34px 34px,var(--cv1)}
+:root[data-skin=spring] #cover{background:radial-gradient(circle at 30% 30%,#fff 0 6px,transparent 7px) 0 0/30px 30px,var(--cv1)}
+:root[data-skin=ocean] #cover{background:repeating-linear-gradient(135deg,#ffffff22 0 10px,transparent 10px 22px),var(--cv1)}
+:root[data-skin=night] #cover{background:radial-gradient(circle at 25% 30%,#ffe48f 0 2px,transparent 3px) 0 0/28px 28px,radial-gradient(circle at 70% 70%,#fff 0 1.5px,transparent 2.5px) 0 0/22px 22px,var(--cv1)}
+#coverBtn{position:relative;z-index:1;padding:12px 22px;border-radius:999px;background:#fff;color:#7a2230;font:inherit;font-size:clamp(17px,5vw,22px);box-shadow:0 4px 0 #0006;border:2px solid #5a3b2a;white-space:nowrap}
+#coverBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #0006}
+.tip{margin:4px 0 0;font-size:13px;color:#7a5b3a;text-align:center;white-space:nowrap}
 .boardbox{position:relative;background:linear-gradient(90deg,transparent 46%,var(--ribbon) 46% 54%,transparent 54%),var(--frame);padding:12px;border-radius:22px;box-shadow:0 8px 0 var(--frameD),0 14px 30px #0005}
 .boardbox::before{content:"";position:absolute;left:50%;top:-22px;width:64px;height:30px;transform:translateX(-50%);background:radial-gradient(circle at 25% 60%,transparent 7px,var(--ribbon) 8px 13px,transparent 14px),radial-gradient(circle at 75% 60%,transparent 7px,var(--ribbon) 8px 13px,transparent 14px);z-index:2}
 .board{display:grid;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--line);user-select:none;-webkit-user-select:none}
@@ -312,7 +329,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 
   <div class="playrow">
     <div class="lives" id="lives" role="img" aria-label="남은 기회 3번"></div>
-    <div class="boardbox"><div class="board" id="board"></div></div>
+    <div class="boardbox"><div class="board" id="board"></div><div id="cover" hidden><button id="coverBtn" type="button">게임 시작</button></div></div>
   </div>
 
   <div class="status"><span id="count">토끼 0 / 5</span><span id="time">⏱ 0:00</span></div>
@@ -347,6 +364,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
     <li>못 오는 칸은 <b>X 표시</b>를 해요</li>
     <li><b>정답 확인</b>은 포기할 때만 눌러요</li>
   </ol>
+  <p class="tip"><b>팁</b> 토끼를 다 찾으면 X 표시를 안 해도 클리어돼요</p>
   <button class="act main" id="startBtn">시작하기</button>
 </div></div>
 
@@ -393,7 +411,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   <div class="rtabs" role="group" aria-label="랭킹 종류">
     <button class="rtab" data-r="stars" aria-pressed="true">별 순위</button>
     <button class="rtab" data-r="daily" aria-pressed="false">오늘의 퍼즐</button>
-    <button class="rtab" data-r="stage" aria-pressed="false">이 단계</button>
+    <button class="rtab" data-r="stage" aria-pressed="false">단계 순위</button>
   </div>
   <p class="rsub" id="rankSub"></p>
   <ol class="rlist" id="rankList"></ol>
@@ -674,14 +692,17 @@ let pauseAt=0;
 const PAUSE_OV=['startOv','skinOv','calOv','stageOv','giveOv','resumeOv','rankOv','askOv'];
 function syncPause(){const p=PAUSE_OV.some(id=>$(id).classList.contains('on'));
   if(p&&!pauseAt)pauseAt=Date.now();else if(!p&&pauseAt){if(started)start+=Date.now()-pauseAt;pauseAt=0;tick()}}
-function startClock(){if(started||won)return;started=true;start=Date.now();if(pauseAt)pauseAt=Date.now();tick()}
+function startClock(){if(started||won)return;started=true;start=Date.now();if(pauseAt)pauseAt=Date.now();tick();syncCover()}
+function syncCover(){const on=!!P&&!started&&!won,c=$('cover');c.hidden=!on;board.inert=on;if(on){c.style.left=board.offsetLeft+'px';c.style.top=board.offsetTop+'px';c.style.width=board.offsetWidth+'px';c.style.height=board.offsetHeight+'px'}}
+addEventListener('resize',syncCover);
+$('coverBtn').addEventListener('click',()=>{initAudio();sfx('click');startClock();say('시작! 토끼 집을 찾아요')});
 function elapsed(){return started?((pauseAt||Date.now())-start)/1000|0:0}
 function isGiven(r,c){return !!(P&&P.given&&P.given.includes(r)&&P.sol[r]===c)}
 function syncBuddy(){const left=Math.max(0,HINT_MAX-hints);$('buddy').innerHTML=rabbitSVG({sleep:left===0,carrot:left>0});$('hbadge').textContent=left;$('hbadge').classList.toggle('zero',left===0);$('hbadge').setAttribute('aria-label',`남은 힌트 ${left}번`)}
 function restart(quiet){
   cells=range(N).map(r=>range(N).map(c=>isGiven(r,c)?2:0));hints=0;checks=0;mistakes=0;lastHintKey='';won=false;
   board.classList.remove('win');started=false;start=Date.now();if(pauseAt)pauseAt=Date.now();clearInterval(timer);timer=setInterval(tick,1000);tick();
-  syncBuddy();
+  syncBuddy();syncCover();
   if(!quiet){render();say('다시 풀어 봐요! 기회는 <b>3번</b>')}
 }
 function fail(){
@@ -731,7 +752,7 @@ function render(hl={}){
     const label=`${r+1}번째 줄 ${c+1}번째 칸, ${COLORS[k][0]} 울타리, ${v===2?'토끼':v===1?'X':'빈칸'}`;
     h+=`<button class="${cls}" style="${st}" data-r="${r}" data-c="${c}" aria-label="${label}">${v===2?rabbitSVG():v===1?'<span class="x">✕</span>':''}</button>`;
   }
-  board.innerHTML=h;$('count').textContent=`토끼 ${rs.length} / ${N}`;
+  board.innerHTML=h;syncCover();$('count').textContent=`토끼 ${rs.length} / ${N}`;
   const left=Math.max(0,3-mistakes);$('lives').innerHTML=[0,1,2].map(i=>i<left?'<span>♥</span>':'<span class="off">♥</span>').join('');$('lives').setAttribute('aria-label',`남은 기회 ${left}번`);saveCur();
 }
 board.addEventListener('click',e=>{
@@ -844,6 +865,7 @@ function findHint(){
 let hlTimer;
 function showHint(fromHover){
   if(!P||won)return;
+  if(!started){if(!fromHover)say('<b>게임 시작</b>을 누르면 힌트를 쓸 수 있어요');return}
   const key=JSON.stringify(cells);
   if(key!==lastHintKey&&hints>=HINT_MAX){if(!fromHover){initAudio();sfx('click')}say('쿨쿨… 힌트 <b>3번</b>을 다 썼어요');return}
   const h=findHint();
@@ -906,7 +928,7 @@ function setMode(m){
 function applyCur(c){
   if(c.cells.length!==N||c.cells.some(row=>row.length!==N))return;
   cells=c.cells.map((row,r)=>row.map((v,k)=>isGiven(r,k)?2:v===2&&P.sol[r]!==k?1:(v===1||v===2?v:0)));
-  mistakes=Math.min(2,c.mistakes|0);hints=Math.min(3,c.hints|0);checks=c.checks|0;started=true;start=Date.now()-(c.el|0)*1000;if(pauseAt)pauseAt=Date.now();tick();render();syncBuddy();
+  mistakes=Math.min(2,c.mistakes|0);hints=Math.min(3,c.hints|0);checks=c.checks|0;started=true;start=Date.now()-(c.el|0)*1000;if(pauseAt)pauseAt=Date.now();tick();render();syncBuddy();syncCover();
   say(`<b>${stage}단계</b> 이어서! 기회 <b>${3-mistakes}번</b>`);
 }
 addEventListener('pagehide',saveCur);
@@ -1077,6 +1099,7 @@ async function drawRank(){
   L.innerHTML='<li class="empty">불러오는 중…</li>';
   try{
     let rows=[];
+    const stTab=document.querySelector('.rtab[data-r=stage]');if(stTab)stTab.textContent=`${stage}단계 순위`;
     if(rankTab==='stars'){sub.textContent=`도전 ${NST}단계에서 모은 별이 많은 순서예요`;
       const{data}=await sb.from('star_rank').select('username,stars,cleared').order('stars',{ascending:false}).order('cleared',{ascending:false}).limit(30);
       rows=(data||[]).map(r=>[r.username,`★ ${r.stars} · ${r.cleared}단계`])}
