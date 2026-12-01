@@ -394,6 +394,14 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .infol{margin:0 0 14px;text-align:left}.infol div{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid #5a413022;font-size:16px}
 .infol dt{color:var(--soft)}.infol dd{margin:0;font-weight:700;color:var(--ink);word-break:break-all;text-align:right}
 .infoask{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px}
+
+.acc{padding:0!important}
+.acch{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink);font-family:Jua,sans-serif;font-size:16px;text-align:left}
+.acch svg{width:22px;height:22px;flex:none;transition:transform .2s}
+.acch[aria-expanded=true] svg{transform:rotate(180deg)}
+#accBody{padding:0 12px 10px}
+.modal.skin #paneOut{overflow-y:auto!important}
+@media (prefers-reduced-motion:reduce){.acch svg{transition:none}}
 </style>
 </head>
 <body>
@@ -476,7 +484,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
     <div><dt>빌드번호</dt><dd id="infoBuild"></dd></div>
     <div><dt>개발자</dt><dd>sarah</dd></div>
   </dl>
-  <a class="act main infoask" id="infoAsk" href="https://pf.kakao.com/_xoCaeX/chat" target="_blank" rel="noopener noreferrer">개발자에게 문의하기</a>
+  <a class="act main infoask" id="infoAsk" href="https://pf.kakao.com/_xoCaeX/chat" target="_blank" rel="noopener noreferrer">의견 보내기</a>
   <p class="snote">카카오톡 채널 채팅으로 이어져요.</p>
 </div></div>
 
@@ -535,7 +543,9 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   <div class="toprow"><div class="pvcard"><div id="skinPrev" aria-hidden="true"></div><div class="pn"><small>입고 있는 옷</small><b id="skinPrevNm"></b></div></div>
   <button class="patb useb" id="starInfo" type="button" aria-label="보유 별과 당근, 사용내역 보기"></button></div>
   <div class="otg" id="otg"></div>
-  <div class="starhelp">
+  <div class="starhelp acc">
+    <button class="acch" id="accBtn" type="button" aria-expanded="false" aria-controls="accBody"><span>별·당근 모으는 방법</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div id="accBody" hidden>
     <p class="hd2">⭐ 별 모으기</p>
     <p>도전 100단계에서 별을 모을 수 있어요. (1단계 최대 3개)</p>
     <ul>
@@ -547,6 +557,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
     <p>지금까지 모은 별의 총개수로 새로운 옷이 열려요.</p>
     <p class="hd2">🥕 당근 모으기</p>
     <p>오늘의 퍼즐을 완료하면 하루에 당근 1개를 받을 수 있어요.</p>
+    </div>
   </div>
   </div>
 </div></div>
@@ -701,9 +712,12 @@ const ACC={
   goggle:'<path d="M22 58q28-6 56 0" stroke="#2f6fb0" stroke-width="4" fill="none"/><rect x="31" y="52" width="17" height="14" rx="6" fill="#bfe3ffcc" stroke="#2f6fb0" stroke-width="2.5"/><rect x="52" y="52" width="17" height="14" rx="6" fill="#bfe3ffcc" stroke="#2f6fb0" stroke-width="2.5"/>',
   star:'<path d="M66 28l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f2c14e" stroke="#5a4130" stroke-width="2" stroke-linejoin="round"/>',
   carrot:'<g transform="rotate(-25 66 38)"><path d="M58 36l18-3-13 13z" fill="#ff8a3d" stroke="#5a4130" stroke-width="2" stroke-linejoin="round"/><path d="M64 38l3 3M68 36l2 3" stroke="#d8641f" stroke-width="1.6"/><path d="M75 33l6-5M76 34l7 1" stroke="#5c9a3a" stroke-width="3" stroke-linecap="round"/></g>',
+  cleaf:'<g stroke="#5a4130" stroke-width="2" stroke-linejoin="round"><path d="M50 44q-10-6-6-20q9 5 6 20z" fill="#6fb33f"/><path d="M50 44q-1-13 5-23q7 11-5 23z" fill="#8cc84b"/><path d="M50 44q10-2 15-13q-10-2-15 13z" fill="#5c9a3a"/></g>',
+  cscarf:'<path d="M24 82q26 12 52 0v9q-26 12-52 0z" fill="#ff8a3d" stroke="#5a4130" stroke-width="2.2"/><path d="M66 88l4 10h-9l-1-8z" fill="#ff8a3d" stroke="#5a4130" stroke-width="2"/><path d="M32 86v6M44 89v6M56 89v6" stroke="#d8641f" stroke-width="2.5"/><path d="M69 98l-2 4M65 98l0 4" stroke="#5c9a3a" stroke-width="2.5" stroke-linecap="round"/>',
+  ccrown:'<path d="M32 44L35 24L44 35L50 20L56 35L65 24L68 44Z" fill="#ff8a3d" stroke="#5a4130" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 40v-6M50 40v-8M62 40v-6" stroke="#d8641f" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="24" r="3" fill="#6fb33f" stroke="#5a4130" stroke-width="1.5"/><circle cx="50" cy="20" r="3" fill="#6fb33f" stroke="#5a4130" stroke-width="1.5"/><circle cx="65" cy="24" r="3" fill="#6fb33f" stroke="#5a4130" stroke-width="1.5"/>',
   none:''
 };
-const OUTFITS=[['auto','테마 소품',0],['none','기본',0],['santa','산타 모자',0],['carrot','당근 핀',7,'stamp'],['ribbon','리본',30],['muffler','머플러',80],['glasses','안경',140],['crown','왕관',240]];
+const OUTFITS=[['auto','테마 소품',0],['none','기본',0],['santa','산타 모자',0],['cleaf','당근 잎',3,'stamp'],['carrot','당근 핀',7,'stamp'],['cscarf','당근 목도리',14,'stamp'],['ccrown','당근 왕관',30,'stamp'],['ribbon','리본',30],['muffler','머플러',80],['glasses','안경',140],['crown','왕관',240]];
 let skin={theme:'christmas',outfit:'auto'};
 try{const k=JSON.parse(localStorage.getItem('tk_skin')||'null');if(k&&THEMES[k.theme])skin={theme:k.theme,outfit:k.outfit||'auto'}}catch(e){}
 const TH=()=>THEMES[skin.theme]||THEMES.christmas;
@@ -1028,12 +1042,12 @@ function check(){
   const detail=`${t} 걸렸어요. 실수 ${mistakes}번, 힌트 ${help}번.${recTxt}`;
   if(mode==='daily'){
     const k=todayKey(),peeked=daily.seen===k&&!daily.done[k],first=!daily.done[k]&&!peeked,before=totalStamps();
-    if(first){daily.done[k]={t:s,st:stars};daily.last=k;saveDaily()}
-    else if(daily.done[k]&&stars>(daily.done[k].st||0)){daily.done[k].st=stars;saveDaily()}
+    if(first){daily.done[k]={t:s};daily.last=k;saveDaily()}
+    $('stars').textContent=first?'🥕':'✔';$('crit').innerHTML='';shareTxt=`토끼도쿠 오늘의 퍼즐 ${t} 🥕 같이 도전해요!`;
     const newly=OUTFITS.filter(o=>o[3]==='stamp'&&o[2]>before&&o[2]<=totalStamps()).map(o=>o[1]);
     $('winTitle').textContent=first?'출석 당근 받았어요!':'오늘의 퍼즐 완료!';
     $('winMsg').textContent=detail+(first?` 연속 ${streak()}일째 출석했어요!`:peeked?' 오늘은 정답을 봐서 당근을 받을 수 없어요. 내일 다시 도전해요!':' 오늘 당근은 이미 받았어요.')+(newly.length?` 새 꾸미기 '${newly.join(', ')}'이 열렸어요!`:'');
-    if(first||daily.done[k])pushRecord('daily',k,Math.max(3,s),stars);
+    if(first||daily.done[k])pushRecord('daily',k,Math.max(3,s),1);
     $('nextBtn').textContent='출석 달력 보기';calNew=first?k:'';syncDaily();
   }else if(mode==='challenge'){
     const before=totalStars();prog.stars[stage]=Math.max(prog.stars[stage]||0,stars);if(stage<NST){if(stage>=prog.open)prog.open=stage+1;else if(!isOpen(stage+1))(prog.extra=prog.extra||[]).push(stage+1)}saveProg();
@@ -1323,7 +1337,7 @@ function showHome(){initAudio();sfx('click');drawHome();$('home').classList.add(
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){leaveHome();if(mode!==m)setMode(m);else syncCover()}
 $('homeBtn').addEventListener('click',showHome);
-const APP_VER='1.0.0',APP_BUILD='20261202-2';
+const APP_VER='1.0.0',APP_BUILD='20251202-2';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
 $('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
 $('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
@@ -1490,7 +1504,7 @@ async function restoreFromRecords(){
         if(k<NST&&k>=prog.open){prog.open=k+1;ch=true}
         if(prog.best['c'+k]===undefined&&+r.seconds>0){prog.best['c'+k]=+r.seconds;ch=true}
       }else if(r.kind==='daily'&&/^\d{4}-\d{2}-\d{2}$/.test(r.key)&&!daily.done[r.key]){
-        daily.done[r.key]={t:+r.seconds||0,st};ch=true;
+        daily.done[r.key]={t:+r.seconds||0};ch=true;
       }
     }
     if(ch){try{localStorage.setItem('tk_prog',JSON.stringify(prog));localStorage.setItem('tk_daily',JSON.stringify(daily))}catch(e){}if(typeof refreshAfterRestore==='function')refreshAfterRestore()}
@@ -1526,7 +1540,7 @@ async function drawRank(){
     else{const isD=rankTab==='daily',key=isD?todayKey():String(stage);
       sub.textContent=isD?`${new Date().getMonth()+1}월 ${new Date().getDate()}일 오늘의 퍼즐, 빨리 푼 순서예요`:`도전 ${stage}단계, 빨리 푼 순서예요`;
       const{data}=await sb.from('records').select('seconds,stars,profiles(username)').eq('kind',isD?'daily':'stage').eq('key',key).order('seconds').limit(30);
-      rows=(data||[]).map(r=>[r.profiles?r.profiles.username:'?',`${fmt(r.seconds)} · ${'★'.repeat(r.stars)}`])}
+      rows=(data||[]).map(r=>[r.profiles?r.profiles.username:'?',`${fmt(r.seconds)}${isD?' · 🥕':' · '+'★'.repeat(r.stars)}`])}
     L.innerHTML=rows.length?rows.map(([n,v],i)=>`<li class="${me&&n===me.name?'me':''}"><b>${i+1}</b><span>${esc(n)}</span><em>${esc(v)}</em></li>`).join(''):'<li class="empty">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>';
   }catch(e){L.innerHTML='<li class="empty">랭킹을 불러오지 못했어요</li>'}
 }
@@ -1594,6 +1608,7 @@ function themePrev(){
   return `<div class="tpin"><b class="tpt">토끼<span>도쿠</span></b><div class="tpb">${cells}</div><small class="tps">${TH().sub}</small></div>`;
 }
 function openSkin(){
+  $('accBtn').setAttribute('aria-expanded','false');$('accBody').hidden=true;
   $('patBtn').setAttribute('aria-pressed',patStrong);
   $('tabOut').setAttribute('aria-selected',skinTab==='out');$('tabThm').setAttribute('aria-selected',skinTab==='thm');
   $('paneOut').hidden=skinTab!=='out';$('paneThm').hidden=skinTab!=='thm';
@@ -1671,6 +1686,7 @@ $('insBody').addEventListener('click',async e=>{
 $('insClose').addEventListener('click',()=>{sfx('click');$('insOv').classList.remove('on')});
 $('insOv').addEventListener('click',e=>{if(e.target.id==='insOv')$('insOv').classList.remove('on')});
 syncInstall();
+$('accBtn').addEventListener('click',()=>{sfx('click');const o=$('accBtn').getAttribute('aria-expanded')!=='true';$('accBtn').setAttribute('aria-expanded',o);$('accBody').hidden=!o});
 $('skinClose').addEventListener('click',()=>{sfx('click');$('skinOv').classList.remove('on')});
 $('skinOv').addEventListener('click',e=>{if(e.target.id==='skinOv')$('skinOv').classList.remove('on')});
 $('patBtn').addEventListener('click',()=>{patStrong=!patStrong;try{localStorage.setItem('tk_pat',patStrong?'1':'0')}catch(e){}sfx('click');$('patBtn').setAttribute('aria-pressed',patStrong);$('tpv').innerHTML=themePrev();if(P)render()});
