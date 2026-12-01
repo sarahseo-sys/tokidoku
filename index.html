@@ -1597,13 +1597,13 @@ function openExternal(){
 function showIns(){
   let h;
   if(isInApp){
-    h=`<p>${isKakao?'카카오톡':'이 앱'} 안에서는 설치가 안 돼요.<br>${isIOS?'Safari':'Chrome'}에서 열면 설치할 수 있어요.</p>`+
-      (isKakao||isAndroid?`<button class="act main" id="insExt" type="button">${isIOS?'Safari로':'Chrome으로'} 열기</button>`:'')+
+    h=`<p>${isKakao?'카카오톡':'이 앱'} 안에서는 설치가 안 돼요.<br>${isIOS?'Safari':'브라우저'}에서 열면 설치할 수 있어요.</p>`+
+      (isKakao||isAndroid?`<button class="act main" id="insExt" type="button">${isIOS?'Safari로':'브라우저로'} 열기</button>`:'')+
       `<p class="snote" style="margin-top:10px">안 열리면 화면 구석의 <b>⋮</b> 또는 <b>공유</b> 메뉴에서<br><b>다른 브라우저로 열기</b>를 눌러요.</p><button class="act" id="insCopy" type="button">주소 복사하기</button>`;
   }else if(isIOS){
     h=`<p>아래쪽(또는 위쪽) <b>공유 버튼</b><br>(네모에 위쪽 화살표)을 누르고<br><b>홈 화면에 추가</b>를 골라요.</p><p class="snote">아이폰은 Safari에서 해야 해요.</p>`;
   }else if(isAndroid){
-    h=`<p>Chrome 오른쪽 위 <b>⋮</b> 메뉴에서<br><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 골라요.</p><p class="snote">이미 설치했다면 홈 화면에서 토끼도쿠를 열어요.</p>`;
+    h=`<p><b>Chrome</b>: 오른쪽 위 <b>⋮</b> 메뉴에서<br><b>앱 설치</b> 또는 <b>홈 화면에 추가</b></p><p><b>삼성인터넷</b>: 아래쪽 <b>≡</b> 메뉴에서<br><b>현재 페이지 추가</b> → <b>홈 화면</b></p><p class="snote">이미 설치했다면 홈 화면에서 토끼도쿠를 열어요.</p>`;
   }else{
     h=`<p>Chrome이나 Edge에서 열고<br>주소창 오른쪽의 <b>설치</b> 아이콘을 눌러요.</p><p class="snote">휴대폰이라면 Chrome(안드로이드)이나<br>Safari(아이폰)에서 열어 주세요.</p><button class="act" id="insCopy" type="button">주소 복사하기</button>`;
   }
