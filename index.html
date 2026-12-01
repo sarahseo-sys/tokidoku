@@ -1323,7 +1323,7 @@ function showHome(){initAudio();sfx('click');drawHome();$('home').classList.add(
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){leaveHome();if(mode!==m)setMode(m);else syncCover()}
 $('homeBtn').addEventListener('click',showHome);
-const APP_VER='1.0.0',APP_BUILD='20261202-1';
+const APP_VER='1.0.0',APP_BUILD='20261202-2';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
 $('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
 $('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
@@ -1475,8 +1475,31 @@ function mergeState(r){
   const rs=r.skin;if(rs&&THEMES[rs.theme]&&skin.theme==='christmas'&&skin.outfit==='auto'&&(rs.theme!=='christmas'||rs.outfit!=='auto')&&OUTFITS.some(o=>o[0]===rs.outfit)){skin.theme=rs.theme;skin.outfit=rs.outfit;ch=true;applySkin(true)}
   return ch;
 }
+/* 랭킹(records)에 올라간 내 기록으로 진행을 복원해요: 별·열린 단계·오늘의 퍼즐 당근 */
+async function restoreFromRecords(){
+  if(!sb||!me)return;
+  try{
+    const{data,error}=await sb.from('records').select('kind,key,seconds,stars').eq('user_id',me.id).limit(500);
+    if(error||!Array.isArray(data))return;
+    prog.stars=prog.stars||{};prog.best=prog.best||{};daily.done=daily.done||{};let ch=false;
+    for(const r of data){
+      const st=Math.max(0,Math.min(3,+r.stars|0));
+      if(r.kind==='stage'&&/^\d{1,3}$/.test(r.key)){
+        const k=+r.key;if(k<1||k>NST)continue;
+        if(st>(prog.stars[k]|0)){prog.stars[k]=st;ch=true}
+        if(k<NST&&k>=prog.open){prog.open=k+1;ch=true}
+        if(prog.best['c'+k]===undefined&&+r.seconds>0){prog.best['c'+k]=+r.seconds;ch=true}
+      }else if(r.kind==='daily'&&/^\d{4}-\d{2}-\d{2}$/.test(r.key)&&!daily.done[r.key]){
+        daily.done[r.key]={t:+r.seconds||0,st};ch=true;
+      }
+    }
+    if(ch){try{localStorage.setItem('tk_prog',JSON.stringify(prog));localStorage.setItem('tk_daily',JSON.stringify(daily))}catch(e){}if(typeof refreshAfterRestore==='function')refreshAfterRestore()}
+  }catch(e){}
+}
+function refreshAfterRestore(){try{if($('skinOv').classList.contains('on'))openSkin()}catch(e){}}
 async function pullState(){
   if(!sb||!me)return;
+  await restoreFromRecords();
   try{const{data,error}=await sb.from('user_state').select('data').eq('user_id',me.id).maybeSingle();if(error)return;
     if(data&&mergeState(data.data)){try{localStorage.setItem('tk_prog',JSON.stringify(prog));localStorage.setItem('tk_daily',JSON.stringify(daily))}catch(e){}}
   }catch(e){}
