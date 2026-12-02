@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17402b"/><stop offset="1" stop-color="#0d2619"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<rect x="100" y="105" width="440" height="440" rx="96" fill="#8f1c2b"/><rect x="100" y="95" width="440" height="440" rx="96" fill="#c8283c"/>
+<g transform="translate(320 322) scale(4.05) translate(-50 -48.5)"> <g transform="rotate(-10 37 30)"><ellipse cx="37" cy="30" rx="9" ry="24" fill="#fff" stroke="#5a4130" stroke-width="3"/><ellipse cx="37" cy="32" rx="4" ry="15" fill="#ffb3c6"/></g> <g transform="rotate(12 63 30)"><ellipse cx="63" cy="30" rx="9" ry="24" fill="#fff" stroke="#5a4130" stroke-width="3"/><ellipse cx="63" cy="32" rx="4" ry="15" fill="#ffb3c6"/></g> <ellipse cx="50" cy="66" rx="30" ry="25" fill="#fff" stroke="#5a4130" stroke-width="3"/> <ellipse cx="44" cy="54" rx="14" ry="7" fill="#fff" opacity=".9"/> <circle cx="40" cy="60" r="4.5" fill="#3d2c20"/><circle cx="60" cy="60" r="4.5" fill="#3d2c20"/><circle cx="41.5" cy="58.5" r="1.5" fill="#fff"/><circle cx="61.5" cy="58.5" r="1.5" fill="#fff"/> <ellipse cx="33" cy="70" rx="5" ry="3" fill="#ffb3c6"/><ellipse cx="67" cy="70" rx="5" ry="3" fill="#ffb3c6"/> <path d="M47 67h6l-3 3z" fill="#ff8aa6"/> <path d="M50 70q-3 5-7 3M50 70q3 5 7 3" stroke="#5a4130" stroke-width="2.2" fill="none" stroke-linecap="round"/> </g>
+<rect x="590" y="130" width="520" height="210" rx="38" fill="#d9c9b2"/><rect x="590" y="118" width="520" height="210" rx="38" fill="#fffaf2"/>
+<text x="850" y="244" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans CJK JP,sans-serif" font-weight="900" font-size="118" fill="#3b2a20">토끼<tspan fill="#c8283c">도쿠</tspan></text>
+<text x="850" y="298" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans CJK JP,sans-serif" font-weight="500" font-size="34" fill="#7a6a5c">토끼 집 찾기 퍼즐 게임</text>
+<rect x="590" y="382" width="520" height="88" rx="44" fill="#b8600f"/><rect x="590" y="372" width="520" height="88" rx="44" fill="#f08a24"/>
+<text x="850" y="429" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans CJK JP,sans-serif" font-weight="700" font-size="38" fill="#fff">50단계 도전 · 오늘의 퍼즐</text>
+<text x="850" y="530" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans CJK JP,sans-serif" font-weight="500" font-size="31" fill="#d6efe0">로그인 없이 바로 · 랭킹에 도전해 보세요</text>
+</svg>
