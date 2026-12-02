@@ -68,11 +68,16 @@ h1 span{color:var(--hdA)}h1 small{display:block;font-size:20px;color:var(--gold)
 button{font-family:Jua,sans-serif;font-size:17px;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .lv{min-height:52px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 #0005;line-height:1.15;padding:6px}
-.lv small{display:block;font-family:"Gowun Dodum";font-size:13px;color:var(--soft)}
+.lv small{display:block;font-family:"Gowun Dodum";font-size:13px;color:var(--soft);white-space:nowrap}
 .lv[aria-pressed=true]{background:var(--carrot);color:#fff;box-shadow:0 4px 0 var(--carrotD)}
 .lv[aria-pressed=true] small{color:#fff}
 .modes{display:none!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--tab);padding:5px;border-radius:999px;margin:0 0 12px}
 .mode{min-height:44px;border-radius:999px;background:transparent;color:var(--hd)}
+.modesw{position:relative;z-index:20;display:flex;justify-content:center;margin:2px 0 6px;pointer-events:none}.modesw>*{pointer-events:auto}
+.modechip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:999px;background:var(--card);color:var(--ink);font-size:16px;box-shadow:0 4px 0 #0005}.modechip svg{width:18px;height:18px;transition:transform .15s}.modechip[aria-expanded=true] svg{transform:rotate(180deg)}
+.modemenu{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(260px,92%);background:var(--card);border-radius:18px;padding:6px;box-shadow:0 8px 0 #0004,0 14px 30px #0006;display:grid;gap:4px}.modemenu[hidden]{display:none}
+.modemenu .mode{color:var(--ink);font-size:16px;text-align:left;padding:0 16px;border-radius:12px}.modemenu .mode[aria-pressed=true]{background:#e9e3ff;box-shadow:none;font-weight:700}
+@media (prefers-reduced-motion:reduce){.modechip svg{transition:none}}
 .mode[aria-pressed=true]{background:#fffaf2;color:var(--ink);box-shadow:0 3px 0 #0005}
 .stagebar{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;margin-bottom:12px}
 .stagebar[hidden],.levels[hidden],.dailybar[hidden]{display:none}
@@ -140,7 +145,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .hmnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .hmnav button{background:#fffaf2;border-radius:16px;border-bottom:4px solid #d9c9b2;min-height:78px;padding:8px 2px 6px;color:var(--ink);font-size:14px;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;word-break:keep-all}
 .hmnav svg{width:26px;height:26px;color:var(--carrot)}
-.modal.modesel{position:relative;max-width:360px}.modal.modesel h2{margin:0 0 12px}
+.modal.modesel{position:relative;max-width:360px}.modal.modesel h2{margin:0 0 12px;padding:0 40px;white-space:nowrap;font-size:clamp(22px,7.4vw,30px)}
 .mbtn{display:block;width:100%;min-height:68px;border-radius:20px;border-bottom:5px solid;text-align:left;padding:8px 18px;margin:0 0 10px;color:#3b2a20;line-height:1.3}
 .mbtn b{display:block;font-weight:400;font-size:21px}.mbtn small{font-family:"Gowun Dodum",sans-serif;font-size:14px;color:#5a4a3c}
 .mbtn.m1{background:#cfe9c6;border-color:#8fbf86}.mbtn.m2{background:#f9d3da;border-color:#d9929f}.mbtn.m3{background:#ddd5f3;border-color:#a99bd6;margin-bottom:0}
@@ -178,7 +183,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .lives{display:none!important;flex:none;width:30px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:24px;line-height:1;color:var(--heart);text-shadow:0 2px 0 #0003}
 .lives span.off{color:var(--heartOff)}
 .lives.low{animation:shake .4s}
-.playrow .boardbox{flex:0 1 auto;width:100%}
+.playrow .boardbox{flex:0 1 auto;width:100%}#subTxt{display:none}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:12}
 .modal.rank{position:relative;max-width:420px;max-height:94vh;overflow-y:auto;text-align:left}
 .modal.rank h2{text-align:center;font-size:30px;margin:2px 0 8px}
@@ -255,7 +260,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 @keyframes smokeOut{to{opacity:0;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#cover.ghost{animation:none;opacity:0}}
 #coverBtn{position:relative;z-index:1;padding:9px 16px;border-radius:999px;background:#fffaf2e6;color:#5a3b2a;font:inherit;font-size:clamp(14px,4.2vw,17px);box-shadow:0 3px 0 #0004;border:2px solid #5a3b2a;white-space:nowrap;cursor:pointer}
-.howBtns{display:flex;gap:8px;margin-top:6px}.howBtns .act{min-height:46px;padding:0 12px;font-size:16px;white-space:nowrap}.howBtns #hideHowBtn{flex:0 0 38%;color:#5a4130}.howBtns #startBtn{flex:1}
+.howBtns{display:flex;gap:8px;margin-top:6px}.howBtns .act{min-height:46px;padding:0 12px;font-size:16px;white-space:nowrap}.howBtns #hideHowBtn{flex:0 0 38%;color:#5a4130}@media (max-width:340px){.howBtns .act{font-size:14px;padding:0 6px}}.howBtns #startBtn{flex:1}
 .tip{margin:4px 0 0;font-size:13px;color:#7a5b3a;text-align:center;white-space:nowrap}
 .boardbox{position:relative;background:linear-gradient(90deg,transparent 46%,var(--ribbon) 46% 54%,transparent 54%),var(--frame);padding:12px;border-radius:22px;box-shadow:0 8px 0 var(--frameD),0 14px 30px #0005}
 .boardbox::before{content:"";position:absolute;left:50%;top:-22px;width:64px;height:30px;transform:translateX(-50%);background:radial-gradient(circle at 25% 60%,transparent 7px,var(--ribbon) 8px 13px,transparent 14px),radial-gradient(circle at 75% 60%,transparent 7px,var(--ribbon) 8px 13px,transparent 14px);z-index:2}
@@ -277,8 +282,8 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @keyframes glow{50%{box-shadow:inset 0 0 0 5px #ffd23c,0 0 18px #ffd23c}}
 @keyframes hop{50%{transform:translateY(-14%)}}
-.status{display:flex;justify-content:space-around;align-items:center;gap:4px;margin:0 0 8px;padding:7px 8px;background:var(--card);border-radius:16px;font-family:Jua;font-size:15px;color:var(--ink);box-shadow:0 3px 0 #0003;white-space:nowrap}.status .low{animation:lifeLow .5s}@keyframes lifeLow{30%{transform:scale(1.18)}60%{transform:scale(.96)}}@media (prefers-reduced-motion:reduce){.status .low{animation:none}}body.rushing #hintTxt,body.rushing #lifeTxt{display:none}
-.row{display:flex;gap:8px;margin-top:22px}.row .act{flex:1 1 0;min-width:0;white-space:nowrap}
+.status{display:flex;justify-content:space-around;align-items:center;gap:4px;margin:0 0 8px;padding:6px 8px;background:var(--card);border-radius:16px;font-family:Jua;font-size:15px;color:var(--ink);box-shadow:0 3px 0 #0003;white-space:nowrap}.status .low{animation:lifeLow .5s}@keyframes lifeLow{30%{transform:scale(1.18)}60%{transform:scale(.96)}}@media (prefers-reduced-motion:reduce){.status .low{animation:none}}body.rushing #hintTxt,body.rushing #lifeTxt{display:none}#time .gl{opacity:.75}#time i{font-style:normal}@media (max-width:370px){.status{font-size:13.5px;padding:6px 4px}#time i{display:none}}
+.row{display:flex;gap:8px;margin-top:14px}.row .act{flex:1 1 0;min-width:0;white-space:nowrap}
 .act{min-height:50px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 #0005}
 .act.main{background:var(--carrot);color:#fff;box-shadow:0 4px 0 var(--carrotD)}
 .snd{display:flex;gap:8px;margin-top:8px}.snd .act{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
@@ -288,6 +293,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .modal{background:var(--card);border-radius:26px;padding:24px 20px;max-width:360px;width:100%;max-height:96vh;overflow-y:auto;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .modal h2{font-family:Jua;font-weight:400;font-size:36px;line-height:1.05;margin:6px 0}
 .modal .stars{font-size:34px;letter-spacing:4px;color:var(--gold)}
+@media (max-height:700px){#winOv .modal{padding:16px 16px}#winRabbit svg{width:76px;height:76px}#winOv h2{margin:2px 0}#winOv .stars{font-size:28px}#winOv .cheer{padding:5px 8px;margin:4px 0;font-size:14px}#winOv .crit{margin:2px auto 6px;font-size:14px}#winOv p{margin:4px 0 6px;font-size:14px}#winOv .act{min-height:44px;margin-top:6px}}
 #winRabbit svg,#failRabbit svg,#resumeRabbit svg,#giveRabbit svg,#askRabbit svg,#invRabbit svg{width:110px;height:110px;animation:hop .6s ease-in-out infinite}
 .modal p{margin:6px 0 16px}
 .modal .act{width:100%;margin-top:8px}
@@ -315,7 +321,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 
 .bubble .ans{margin-left:6px;padding:4px 12px;border-radius:999px;background:var(--carrot);color:#fff;font-size:15px}
 .giveup{min-height:46px;min-width:46px;padding:0 10px;border-radius:999px;background:var(--card);color:var(--carrot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 3px 0 #0005;font-size:12px;line-height:1}
-.giveup svg{width:22px;height:22px}.giveup span{font-family:"Gowun Dodum";font-size:13px;color:var(--ink);margin-top:1px}
+.giveup.locked{opacity:.55}.giveup svg{width:22px;height:22px}.giveup span{font-family:"Gowun Dodum";font-size:13px;color:var(--ink);margin-top:1px}
 /* 설명 화면: 한 줄씩 */
 .modal.how .lead,.modal.how li{white-space:nowrap}
 @media (max-width:600px){
@@ -334,7 +340,8 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   .bubble{min-height:38px;padding:6px 12px;font-size:clamp(13px,3.7vw,15px);border-radius:14px}.bubble::before{bottom:auto;top:50%;margin-top:-8px;border-width:8px;left:-8px}
   .tools{margin-bottom:14px}.tool{min-height:40px;padding:0 14px}.tool svg{width:24px;height:24px}
   .boardbox{padding:5px;border-radius:14px}
-  .playrow{gap:3px}.playrow .boardbox{width:min(100%,max(250px,calc(100svh - 318px)))}
+  .playrow{gap:3px}.playrow .boardbox{width:min(100%,max(250px,calc(100svh - 336px)))}
+  .modesw{margin:0 0 6px}.modechip{min-height:36px;padding:0 12px;font-size:15px;gap:4px}
   .lives{width:22px;font-size:19px;gap:6px}.help{top:6px;right:6px;width:40px;height:40px;font-size:22px}
   .boardbox::before{top:-18px;width:52px;height:24px}
   .status{margin:0 0 6px;font-size:14px;padding:6px 4px}
@@ -385,7 +392,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 @media (max-height:700px){.modal.skin{height:min(640px,97vh);padding-top:8px}.modal.skin .tabs2{margin-bottom:8px}.modal.skin .tabs2 button{min-height:38px}#paneOut{gap:5px}#paneOut .starhelp{padding:5px 9px}#paneOut .starhelp p{line-height:1.25}}
 
 .hmnav button{position:relative}.hmnew{position:absolute;top:-6px;right:-4px;background:#f2c14e;color:#7a2230;font:900 10px/1 Jua,sans-serif;font-style:normal;padding:3px 6px;border-radius:999px;box-shadow:0 2px 0 #0003}
-.hmver{align-self:center;background:transparent!important;border:0!important;box-shadow:none!important;margin-top:2px;min-height:44px;padding:0 14px;color:#cfe3d6;font-size:13px;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+.hmver{align-self:center;background:transparent!important;border:0!important;box-shadow:none!important;margin-top:2px;min-height:44px;padding:0 14px;color:#e8f2ec;font-size:13px;opacity:1;text-decoration:underline;text-underline-offset:3px}
 .modal.info{position:relative;max-width:360px}.modal.info h2{margin:0 0 10px}
 .infol{margin:0 0 14px;text-align:left}.infol div{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid #5a413022;font-size:16px}
 .infol dt{color:var(--soft)}.infol dd{margin:0;font-weight:700;color:var(--ink);word-break:break-all;text-align:right}
@@ -440,10 +447,14 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
   <h1>토끼<span>도쿠</span></h1>
   <p class="sub" id="subTxt">메리 크리스마스! 토끼들에게 따뜻한 집을 찾아 주세요</p>
 
-  <div class="modes" role="group" aria-label="놀이 방식">
-    <button class="mode" data-mode="practice" aria-pressed="true">연습 게임</button>
-    <button class="mode" data-mode="challenge" aria-pressed="false">도전 50단계</button>
-    <button class="mode" data-mode="daily" aria-pressed="false">오늘의 퍼즐</button>
+  <div class="modesw">
+    <button type="button" class="modechip" id="modeChip" aria-haspopup="true" aria-expanded="false" aria-controls="modeMenu"><span id="modeChipTxt">연습 게임</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="modemenu" id="modeMenu" hidden role="group" aria-label="다른 게임으로 바꾸기">
+      <button class="mode" data-mode="challenge" aria-pressed="false">도전 50단계</button>
+      <button class="mode" data-mode="daily" aria-pressed="false">오늘의 퍼즐</button>
+      <button class="mode" data-mode="rush" aria-pressed="false">⏱ 타임어택</button>
+      <button class="mode" data-mode="practice" aria-pressed="false">연습 게임</button>
+    </div>
   </div>
   <div class="rushbar" id="rushBar" hidden><div class="rr"><div><small>남은 시간</small><b id="rushT">1:30</b></div><div class="rs"><small>푼 판</small><b id="rushS">0</b></div></div><div class="rp"><i id="rushP"></i></div><div class="rm" id="rushMsg" aria-live="polite"></div></div>
   <button class="dailybar" id="dailyBar" hidden aria-label="출석 달력 보기"><b id="dailyLabel"></b><small id="dailyInfo"></small></button>
@@ -453,9 +464,9 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
     <button class="nav" id="nextStage" aria-label="다음 단계">›</button>
   </div>
   <div class="levels" id="levels" role="group" aria-label="난이도">
-    <button class="lv" data-lv="easy" aria-pressed="true">쉬움<small>5×5 · 가이드 있음</small></button>
-    <button class="lv" data-lv="mid" aria-pressed="false">중간<small>6×6 · 가이드 없음</small></button>
-    <button class="lv" data-lv="hard" aria-pressed="false">어려움<small>7×7 · 가이드 없음</small></button>
+    <button class="lv" data-lv="easy" aria-pressed="true">쉬움<small>5×5 · 가이드</small></button>
+    <button class="lv" data-lv="mid" aria-pressed="false">중간<small>6×6</small></button>
+    <button class="lv" data-lv="hard" aria-pressed="false">어려움<small>7×7</small></button>
   </div>
 
   <div class="helper">
@@ -1002,13 +1013,13 @@ function coverGo(){
 }
 $('cover').addEventListener('click',coverGo);
 document.addEventListener('click',e=>{
-  if($('cover').hidden||$('home').classList.contains('on'))return;
+  if($('cover').hidden||$('home').classList.contains('on')||menuJustClosed)return;
   if(e.target.closest('button,a,input,select,textarea,.overlay,#cover,.rushcd'))return;
   coverGo();
 });
 function elapsed(){return started?((pauseAt||Date.now())-start)/1000|0:0}
 function isGiven(r,c){return !!(P&&P.given&&P.given.includes(r)&&P.sol[r]===c)}
-function syncGive(){const b=$('checkBtn');if(b)b.hidden=!(P&&!won&&hints>=HINT_MAX)}
+function syncGive(){const b=$('checkBtn');if(b)b.classList.toggle('locked',!(P&&!won&&hints>=HINT_MAX))}
 function syncBuddy(){syncGive();const left=Math.max(0,HINT_MAX-hints);$('buddy').innerHTML=rabbitSVG({sleep:left===0,carrot:left>0});$('hbadge').textContent=left;$('hbadge').classList.toggle('zero',left===0);$('hbadge').setAttribute('aria-label',`남은 힌트 ${left}번`);$('hintTxt').textContent=`💡 힌트 ${left}`}
 function restart(quiet){
   if(mode!=='rush'){combo=0;syncCombo()}
@@ -1043,7 +1054,7 @@ function showFail(msg,view,delay){
   $('failOther').textContent=mode==='challenge'?'단계 목록':mode==='daily'?'출석 달력':'새 문제';
   setTimeout(()=>$('failOv').classList.add('on'),delay);
 }
-function tick(){if(won||(pauseAt&&started))return;const s=elapsed(),goal=TARGET[N];$('time').textContent=`⏱ ${fmt(s)} / 목표 ${fmt(goal)}`;$('time').classList.toggle('over',s>goal);$('time').classList.toggle('near',s>goal*.7&&s<=goal);if(s%5===0)saveCur()}
+function tick(){if(won||(pauseAt&&started))return;const s=elapsed(),goal=TARGET[N];$('time').innerHTML=`⏱ ${fmt(s)}<span class="gl"> / <i>목표 </i>${fmt(goal)}</span>`;$('time').classList.toggle('over',s>goal);$('time').classList.toggle('near',s>goal*.7&&s<=goal);if(s%5===0)saveCur()}
 function rabbits(){const a=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(cells[r][c]===2)a.push([r,c]);return a}
 function conflicts(){
   const rs=rabbits(),bad=new Set();
@@ -1131,7 +1142,7 @@ function check(){
   const recTxt=prev===undefined?' 첫 기록이에요!':rec?` 신기록! (이전 ${fmt(prev)})`:` 최고 기록은 ${fmt(prev)}이에요.`;
   if(rec&&prev!==undefined){$('cheer').hidden=false;$('cheer').innerHTML=`<b>신기록!</b>이전 기록 ${fmt(prev)}보다 ${prev-s}초 빨라졌어요.`+(fast?' 목표 시간도 성공!':'')}
   shareTxt=`토끼도쿠 ${mode==='daily'?'오늘의 퍼즐':mode==='challenge'?stage+'단계':LV[lv].name} ${'★'.repeat(stars)} ${t} 🐰 같이 도전해요!`;
-  const detail=`${t} 걸렸어요. 실수 ${mistakes}번, 힌트 ${help}번.${recTxt}`;
+  const detail=`${t} · 실수 ${mistakes}번 · 힌트 ${help}번.${recTxt}`;
   if(mode==='daily'){
     const k=todayKey(),peeked=daily.seen===k&&!daily.done[k],first=!daily.done[k]&&!peeked,before=totalStamps();
     if(first){daily.done[k]={t:s};daily.last=k;saveDaily()}
@@ -1264,9 +1275,10 @@ const setTool=t=>{tool=t;syncCursor();$('tRabbit').setAttribute('aria-pressed',t
 $('tRabbit').addEventListener('click',()=>setTool(2));$('tX').addEventListener('click',()=>setTool(1));
 $('tIcon').innerHTML=rabbitSVG();
 $('newBtn').addEventListener('click',()=>{initAudio();sfx('click');mode==='challenge'?openStages():mode==='daily'?openCal():newGame();tryInvite()});
+function syncModeChip(){document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode));$('modeChipTxt').textContent={challenge:'도전 50단계',daily:'오늘의 퍼즐',rush:'⏱ 타임어택',practice:'연습 게임'}[mode]||''}
 function setMode(m){
   rushStop();
-  mode=m;try{localStorage.setItem('tk_lastMode',m)}catch(e){}document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));
+  mode=m;try{localStorage.setItem('tk_lastMode',m)}catch(e){}syncModeChip();
   $('levels').hidden=m!=='practice';$('stageBar').hidden=m!=='challenge';$('dailyBar').hidden=m!=='daily';
   $('newBtn').textContent=m==='challenge'?'단계 목록':m==='daily'?'출석 달력':'새 문제';$('newBtn').style.display=m==='challenge'?'none':'';
   if(m==='rush'){rushBegin();return}
@@ -1317,7 +1329,12 @@ fitObs.observe(document.body,FIT_OPT);addEventListener('resize',()=>{if(!fitQ)fi
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!fitQ)fitQ=requestAnimationFrame(fitAll)});
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCur()});
-document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{initAudio();sfx('click');if(b.dataset.mode!==mode)setMode(b.dataset.mode)}));
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{initAudio();sfx('click');closeModeMenu();if(b.dataset.mode!==mode)setMode(b.dataset.mode)}));
+let menuJustClosed=false;
+function closeModeMenu(){const m=$('modeMenu');if(m.hidden)return;m.hidden=true;$('modeChip').setAttribute('aria-expanded','false');menuJustClosed=true;setTimeout(()=>{menuJustClosed=false},0)}
+$('modeChip').addEventListener('click',()=>{initAudio();sfx('click');syncModeChip();const m=$('modeMenu'),open=m.hidden;if(open){m.hidden=false;$('modeChip').setAttribute('aria-expanded','true')}else closeModeMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('.modesw'))closeModeMenu()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModeMenu()});
 function syncStage(){
   const[n]=STAGES[stage-1],st=prog.stars[stage]||0;
   $('stageLabel').textContent=`${stage}단계`+(st?' '+'★'.repeat(st):'');
@@ -1518,9 +1535,10 @@ const BACK_CLOSE=['infoOv','modeOv','skinOv','calOv','stageOv','rankOv','sndOv',
 let backArmed=false;
 function armBack(){if(backArmed)return;try{history.pushState({tk:1},'');backArmed=true}catch(e){}}
 try{history.replaceState({tk:0},'')}catch(e){}
-document.addEventListener('pointerdown',armBack,true);document.addEventListener('keydown',armBack,true);
+['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,armBack,true)); /* 폰 브라우저는 손을 뗄 때(pointerup·touchend·click)부터 '사용자 조작'으로 쳐서, 그때 기록을 쌓아야 뒤로가기가 먹어요 */
 addEventListener('popstate',()=>{
   backArmed=false;
+  if(!$('modeMenu').hidden){closeModeMenu();armBack();return}
   const open=[...document.querySelectorAll('.overlay.on')],top=open[open.length-1];
   if(top){
     if(NO_BACK.includes(top.id)){armBack();return}
@@ -1534,7 +1552,7 @@ addEventListener('popstate',()=>{
 function drawHome(){$('hmRab').innerHTML=rabbitSVG()}
 function showHome(){initAudio();sfx('click');drawHome();syncHmDex();$('home').classList.add('on')}
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
-function pickMode(m){try{localStorage.setItem('tk_seen','1')}catch(e){}leaveHome();if(m==='rush'||mode!==m)setMode(m);else syncCover()}
+function pickMode(m){try{localStorage.setItem('tk_seen','1')}catch(e){}leaveHome();if(m==='rush'||mode!==m)setMode(m);else syncCover();syncModeChip()}
 $('homeBtn').addEventListener('click',showHome);
 const APP_VER='1.2.0',APP_BUILD='20251203-1';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
