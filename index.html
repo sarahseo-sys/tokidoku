@@ -175,7 +175,9 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
   .starhelp ul{padding-left:16px}
   #skinOv{padding:10px}
 }.starhelp ul{margin:4px 0;padding-left:18px}.starhelp li{margin:1px 0}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 6px}.slots button{min-height:38px;border-radius:12px;background:#f1e6d8;color:#5a4130;font-size:15px}.slots button[aria-selected=true]{background:var(--carrot);color:#fff;border-bottom:3px solid var(--carrotD)}.offb{margin:6px 0 0;width:100%}.offb:disabled{opacity:.5}
+.gh{grid-column:1/-1;text-align:left;font-size:14px;color:var(--soft);margin:4px 2px 0}.gh:first-child{margin-top:0}.gnote{grid-column:1/-1;text-align:center;font-size:13px;color:var(--soft);padding:4px 0}
+#skinHead{position:sticky;top:-3px;padding-top:3px;z-index:3;background:var(--card);display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0}.slots button{min-height:38px;border-radius:12px;background:#f1e6d8;color:#5a4130;font-size:15px}.slots button[aria-selected=true]{background:var(--carrot);color:#fff;border-bottom:3px solid var(--carrotD)}.offb{margin:6px 0 0;width:100%}.offb[hidden]{display:none}.offb:disabled{opacity:.5}
 #paneOut .pvcard .pn b{display:block;overflow:hidden;text-overflow:ellipsis}
 .otg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ot{border-radius:14px;padding:4px 2px 6px;background:#f1e6d8;font-size:13px;line-height:1.2}
@@ -576,9 +578,11 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
     <button class="patb" id="patBtn" type="button" aria-pressed="false">칸 무늬 진하게 (색 구분이 어려울 때)</button>
   </div>
   <div id="paneOut">
+  <div id="skinHead">
   <div class="toprow"><div class="pvcard"><div id="skinPrev" aria-hidden="true"></div><div class="pn"><small>입고 있는 옷</small><b id="skinPrevNm"></b></div></div>
   <button class="patb useb" id="starInfo" type="button" aria-label="보유 별과 당근, 사용내역 보기"></button></div>
-  <div class="slots" id="slotTabs" role="tablist" aria-label="꾸밀 자리"></div>
+  <div class="slots" id="slotTabs" role="tablist" aria-label="옷장과 옷 가게"></div>
+  </div>
   <div class="otg" id="otg"></div>
   <button class="patb offb" id="offBtn" type="button">모두 벗기기</button>
   <div class="starhelp acc">
@@ -592,7 +596,7 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
       <li class="ol">실수나 도움 없이 성공하면 +별 1개</li>
     </ul>
     <p class="hd2">옷 사기</p>
-    <p>잠긴 옷을 누르면 입은 모습을 먼저 보고, 별이나 당근을 내고 살 수 있어요. 머리·얼굴·목·가슴 자리마다 하나씩 같이 입을 수 있고, 입은 옷을 다시 누르면 벗어요.</p>
+    <p>옷 가게에서 잠긴 옷을 누르면 입은 모습을 먼저 보고, 별이나 당근을 내고 살 수 있어요. 산 옷은 내 옷장에 모여요. 머리·얼굴·목·가슴 자리마다 하나씩 같이 입을 수 있고, 입은 옷을 다시 누르면 벗어요.</p>
     <p class="hd2">🥕 당근 모으기</p>
     <p>오늘의 퍼즐을 완료하면 하루에 당근 1개를 받을 수 있어요.</p>
     </div>
@@ -1904,21 +1908,29 @@ function openSkin(){
   $('tabOut').setAttribute('aria-selected',skinTab==='out');$('tabThm').setAttribute('aria-selected',skinTab==='thm');
   $('paneOut').hidden=skinTab!=='out';$('paneThm').hidden=skinTab!=='thm';
   $('skinPrev').innerHTML=rabbitSVG();$('tpv').innerHTML=themePrev();
-  {const w=wornNow(),nm=SLOTS.map(x=>w[x]).filter(Boolean).map(k=>(OUTFITS.find(o=>o[0]===k)||[0,TNAME[k]||''])[1]).filter(Boolean);$('skinPrevNm').textContent=nm.length?(nm.length===1?nm[0]:`${nm[0]} 외 ${nm.length-1}개`):'아무것도 안 입었어요';$('skinPrevNm').title=nm.join(' · ')}
-  $('slotTabs').innerHTML=SLOTS.map(x=>`<button type="button" role="tab" data-sl="${x}" aria-selected="${skinSlot===x}">${SLOTNM[x]}</button>`).join('');
+  {const w=wornNow(),nm=SLOTS.map(x=>w[x]).filter(Boolean).map(k=>(OUTFITS.find(o=>o[0]===k)||[0,TNAME[k]||''])[1]).filter(Boolean);$('skinPrevNm').textContent=nm.length?(nm.length===1?nm[0]:`${nm[0]} 외 ${nm.length-1}개`):'안 입었어요';$('skinPrevNm').title=nm.join(' · ')}
+  $('slotTabs').innerHTML=[['closet','👗 내 옷장'],['shop','🛍️ 옷 가게']].map(([v,n])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${skinView===v}">${n}</button>`).join('');
   const tot=totalStars();
   $('thg').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="th" data-t="${k}" aria-pressed="${skin.theme===k}"><i style="background:${t.sw[0]};border-color:${t.sw[1]}"></i>${t.name}</button>`).join('');
   const stp=totalStamps();$('starInfo').innerHTML=`<span class="wl"><span>⭐ 보유 별 <b>${walletStars()}</b></span><span>🥕 보유 당근 <b>${walletCarrots()}</b></span></span><small>사용내역 보기 ›</small>`;
-  {const th=TH(),ts=TSLOT[th.acc]||'head',w=rawWorn(),list=[];
-  if(ts===skinSlot)list.push(`<button class="ot" data-o="theme" aria-pressed="${!!skin.t&&!w[ts]}" aria-label="테마 소품 ${TNAME[th.acc]}, ${skin.t&&!w[ts]?'입는 중':'벗은 상태'}">${rabbitSVG({acc:th.acc})}테마 소품<small>${skin.t&&!w[ts]?'입는 중':TNAME[th.acc]}</small></button>`);
-  for(const [k,n,need,kind,sl] of OUTFITS){if(sl!==skinSlot)continue;const unit=kind==='stamp'?'당근':'별',ic=kind==='stamp'?'🥕':'⭐',ok=owns(k),can=!ok&&(kind==='stamp'?walletCarrots():walletStars())>=need,on=ok&&w[sl]===k;
-    list.push(`<button class="ot${ok?'':' lock'}${can?' can':''}" data-o="${k}" aria-pressed="${on}" aria-label="${n}${ok?(on?', 입는 중':''):`, ${unit} ${need}개로 사기`}">${rabbitSVG({acc:k})}${n}<small>${on?'입는 중':ok?(need?'갖고 있어요':'처음부터'):`${ic} ${need}개`}</small></button>`)}
+  {const th=TH(),ts=TSLOT[th.acc]||'head',w=rawWorn(),list=[],closet=skinView==='closet';
+  const chip=(k,n,need,kind,sl)=>{const unit=kind==='stamp'?'당근':'별',ic=kind==='stamp'?'🥕':'⭐',ok=owns(k),can=!ok&&(kind==='stamp'?walletCarrots():walletStars())>=need,on=ok&&w[sl]===k;
+    return `<button class="ot${ok?'':' lock'}${can?' can':''}" data-o="${k}" aria-pressed="${on}" aria-label="${n}${ok?(on?', 입는 중':''):`, ${unit} ${need}개로 사기`}">${rabbitSVG({acc:k})}${n}<small>${on?'입는 중':ok?'&nbsp;':`${ic} ${need}개`}</small></button>`};
+  let nOwn=0,nLock=0;
+  for(const sl of SLOTS){
+    const items=[];
+    if(closet&&ts===sl)items.push(`<button class="ot" data-o="theme" aria-pressed="${!!skin.t&&!w[ts]}" aria-label="테마 소품 ${TNAME[th.acc]}, ${skin.t&&!w[ts]?'입는 중':'벗은 상태'}">${rabbitSVG({acc:th.acc})}테마 소품<small>${skin.t&&!w[ts]?'입는 중':TNAME[th.acc]}</small></button>`);
+    for(const [k,n,need,kind,osl] of OUTFITS){if(osl!==sl)continue;const ok=owns(k);if(closet?!ok:ok)continue;items.push(chip(k,n,need,kind,sl));if(ok)nOwn++;else nLock++}
+    if(items.length)list.push(`<div class="gh">${SLOTNM[sl]}</div>`+items.join(''));
+  }
+  if(closet)list.push(`<div class="gnote">${nOwn?`산 옷 ${nOwn}벌 · 눌러서 입고 벗어요`:'아직 산 옷이 없어요. 옷 가게에서 골라 보세요!'}</div>`);
+  else if(!nLock)list.push('<div class="gnote">모든 옷을 샀어요! 🎉</div>');
   $('otg').innerHTML=list.join('')}
-  $('offBtn').disabled=!SLOTS.some(x=>wornNow()[x]);
+  $('offBtn').disabled=!SLOTS.some(x=>wornNow()[x]);$('offBtn').hidden=skinView!=='closet';
   $('skinOv').classList.add('on');
 }
-let skinTab='out',skinSlot='head';
-const openSkinFresh=()=>{skinTab='out';skinSlot=TSLOT[TH().acc]||'head';openSkin()};
+let skinTab='out',skinView='closet';
+const openSkinFresh=()=>{skinTab='out';skinView='closet';openSkin()};
 $('tabOut').addEventListener('click',()=>{sfx('click');skinTab='out';openSkin()});
 $('tabThm').addEventListener('click',()=>{sfx('click');skinTab='thm';openSkin()});
 function openUse(){
@@ -1988,12 +2000,12 @@ $('accBtn').addEventListener('click',()=>{sfx('click');const o=$('accBtn').getAt
 $('skinClose').addEventListener('click',()=>{sfx('click');$('skinOv').classList.remove('on')});
 $('skinOv').addEventListener('click',e=>{if(e.target.id==='skinOv')$('skinOv').classList.remove('on')});
 $('patBtn').addEventListener('click',()=>{patStrong=!patStrong;try{localStorage.setItem('tk_pat',patStrong?'1':'0')}catch(e){}sfx('click');$('patBtn').setAttribute('aria-pressed',patStrong);$('tpv').innerHTML=themePrev();if(P)render()});
-$('thg').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;skin.theme=b.dataset.t;skinSlot=TSLOT[TH().acc]||'head';sfx('place');applySkin(true);openSkin()});
+$('thg').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;skin.theme=b.dataset.t;sfx('place');applySkin(true);openSkin()});
 $('otg').addEventListener('click',e=>{const b=e.target.closest('.ot');if(!b)return;const k=b.dataset.o;
   if(k==='theme'){const ts=TSLOT[TH().acc]||'head';if(rawWorn()[ts]){skin.worn[ts]='';skin.t=1}else skin.t=skin.t?0:1;sfx('place');applySkin(true);openSkin();return}
   if(!owns(k)){openBuy(k);return}
   const sl=slotOf(k);skin.worn=skin.worn||{};skin.worn[sl]=skin.worn[sl]===k?'':k;sfx('place');applySkin(true);openSkin()});
-$('slotTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-sl]');if(!b)return;sfx('click');skinSlot=b.dataset.sl;openSkin()});
+$('slotTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;sfx('click');skinView=b.dataset.v;openSkin();$('paneOut').scrollTop=0});
 $('offBtn').addEventListener('click',()=>{skin.worn={};skin.t=0;sfx('click');applySkin(true);openSkin()});
 let buyK='';
 const winLines=a=>a.filter(Boolean).map(x=>`<span class="wm">${x}</span>`).join('');
@@ -2019,7 +2031,7 @@ $('buyYes').addEventListener('click',()=>{
   const st=o[3]==='stamp';if((st?walletCarrots():walletStars())<o[2])return;
   if(st){daily.spent=(daily.spent||0)+o[2];saveDaily()}else prog.starSpent=(prog.starSpent|0)+o[2];
   (prog.owned=prog.owned||[]).push(buyK);logUse(st?'carrot':'star',o[1]+' 사기',o[2]);saveProg();
-  skin.worn=skin.worn||{};skin.worn[slotOf(buyK)]=buyK;skinSlot=slotOf(buyK);sfx('win');$('buyOv').classList.remove('on');applySkin(true);openSkin();
+  skin.worn=skin.worn||{};skin.worn[slotOf(buyK)]=buyK;sfx('win');$('buyOv').classList.remove('on');applySkin(true);openSkin();
 });
 $('buyNo').addEventListener('click',()=>{sfx('click');$('buyOv').classList.remove('on')});
 $('buyOv').addEventListener('click',e=>{if(e.target.id==='buyOv')$('buyOv').classList.remove('on')});
