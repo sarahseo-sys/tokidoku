@@ -116,6 +116,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .sg.band{grid-column:1/-1;aspect-ratio:auto;background:none;box-shadow:none;font-size:15px;color:var(--soft);justify-content:start;padding:4px 2px 0}
 .crit{list-style:none;padding:0;margin:4px auto 10px;display:inline-block;text-align:left;font-size:15px}
 .crit li{color:#a99c8c;margin:2px 0}.crit li.ok{color:var(--ink)}.crit li span{color:#cfc4b6;margin-right:6px}.crit li.ok span{color:var(--gold);-webkit-text-stroke:.4px #9a7a1f}
+.wm{display:block;margin-top:6px}.wm:first-child{margin-top:0}.wm small{color:#8a7560;font-size:13px}
 .cheer{background:#fff1c9;border:2px solid var(--gold);border-radius:16px;padding:8px 10px;margin:6px 0 8px;font-size:15px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 .cheer b{font-family:Jua;font-weight:400;font-size:24px;color:var(--carrot);display:block}
 #time.near{color:#ffe08a}#time.over{color:#ffb199}
@@ -220,7 +221,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 #rankOv .acct p,#rankOv .rsub,#rankOv .rlist .empty,#rankOv .acct .who span,#rankOv .acct button.link{word-break:keep-all;overflow-wrap:break-word}
 .acct .nick{display:flex;gap:6px}.acct .nick input{flex:1;min-width:0}.acct .nick button,.acct button.wide{white-space:nowrap;min-height:44px;border-radius:12px;background:#fff;box-shadow:0 2px 0 #0002;font-size:15px;padding:0 12px}.acct button.wide{width:100%;font-size:16px}.acct button.wide.main{background:var(--carrot);color:#fff}.acct button.link{display:block;width:100%;background:none;border:0;box-shadow:none;color:var(--soft);text-decoration:underline;font-size:14px;min-height:38px;margin-top:2px}
 .acct .err{color:#c42b3b;min-height:1.2em;margin:4px 0 0;font-size:13px}
-.rtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.rtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
 .rtab{min-height:42px;border-radius:999px;background:#f1e6d8;font-size:15px}
 .rtab[aria-pressed=true]{background:var(--carrot);color:#fff}
 .rsub{margin:2px 0 6px;font-size:13px;color:var(--soft);text-align:center}
@@ -291,6 +292,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .snd{display:flex;gap:8px;margin-top:8px}.snd .act{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
 .snd .act[aria-pressed=false]{opacity:.55}
 .overlay{position:fixed;inset:0;background:#0007;display:none;place-items:center;padding:20px;z-index:10}
+#rankOv{z-index:12}
 .overlay.on{display:grid}
 .modal{background:var(--card);border-radius:26px;padding:24px 20px;max-width:360px;width:100%;max-height:96vh;overflow-y:auto;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .modal h2{font-family:Jua;font-weight:400;font-size:36px;line-height:1.05;margin:6px 0}
@@ -436,7 +438,7 @@ body.rushing .bwrap,body.rushing #checkBtn,body.rushing #lives,body.rushing .row
 .rushbar .rm{min-height:20px;margin-top:5px;text-align:center;font-family:Jua,sans-serif;font-size:15px;color:#c8283c}.rushbar .rm b{font-size:inherit;line-height:1.2;font-weight:400;color:#c8283c}
 body.rushing .helper{display:none}body.rushing .status{background:transparent;box-shadow:none;color:#fffaf2;padding:0;font-size:15px;margin:0 0 8px}
 .rushcd{position:fixed;left:0;right:0;top:34%;text-align:center;font-family:Jua,sans-serif;font-size:96px;line-height:1;color:#fff;text-shadow:0 4px 0 #0006,0 0 24px #000a;z-index:9;pointer-events:none}
-.modal.rushm svg{width:84px;height:84px}.modal.rushm h2{margin:4px 0}.modal.rushm .act{display:block;width:100%;margin-top:8px}
+.modal.rushm svg{width:84px;height:84px}.modal.rushm h2{margin:4px 0}.modal.rushm .act{display:block;width:100%;margin-top:8px}.modal.rushm .btn2{margin-top:0}.modal.rushm .btn2 .act{margin-top:8px}.modal.rushm .snote{margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -614,6 +616,7 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
     <button class="rtab" data-r="stars" aria-pressed="true">별 순위</button>
     <button class="rtab" data-r="daily" aria-pressed="false">오늘의 퍼즐</button>
     <button class="rtab" data-r="stage" aria-pressed="false">단계 순위</button>
+    <button class="rtab" data-r="rush" aria-pressed="false">타임어택</button>
   </div>
   <p class="rsub" id="rankSub"></p>
   <ol class="rlist" id="rankList"></ol>
@@ -670,7 +673,7 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
   <ul class="crit" id="crit"></ul>
   <p id="winMsg"></p>
   <button class="act main" id="nextBtn">다음 문제</button>
-  <div class="btn2"><button class="act" id="shareBtn" type="button">결과 공유하기</button><button class="act" id="closeWin">판 보기</button></div>
+  <div class="btn2"><button class="act" id="shareBtn" type="button">결과 공유하기</button><button class="act" id="closeWin">퍼즐 보기</button></div>
 </div></div>
 
 <div class="overlay" id="useOv"><div class="modal use" role="dialog" aria-labelledby="useTitle">
@@ -700,9 +703,10 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
   <h2 id="rushTitle"></h2>
   <p id="rushSub"></p>
   <p id="rushCombo" hidden></p>
+  <p class="snote" id="rushNote"></p>
   <button class="act main" id="rushAgain" type="button">다시 하기</button>
+  <div class="btn2"><button class="act" id="rushShare" type="button">결과 공유하기</button><button class="act" id="rushRank" type="button">랭킹 보기</button></div>
   <button class="act" id="rushExit" type="button">처음 화면</button>
-  <p class="snote">별·당근 보상은 없어요. 기록에 도전해 봐요!</p>
 </div></div>
 
 <div class="overlay" id="dexOv"><div class="modal dex" role="dialog" aria-labelledby="dexTitle">
@@ -1062,14 +1066,15 @@ function restart(quiet){
   if(!quiet){render();say(`다시 풀어 봐요! 기회는 <b>${maxLives()}번</b>`)}
 }
 let shareTxt='';
-async function shareResult(){
-  const url=/^https?:/.test(location.href)?location.origin+'/':'https://tokidoku.vercel.app/',b=$('shareBtn');
+async function shareResult(b){
+  b=b||$('shareBtn');const url=/^https?:/.test(location.href)?location.origin+'/':'https://tokidoku.vercel.app/';
   if(navigator.share){try{await navigator.share({title:'토끼도쿠',text:shareTxt,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   const text=shareTxt+'\n'+url;let ok=false;
   try{await navigator.clipboard.writeText(text);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(x){}}
   const old='결과 공유하기';b.textContent=ok?'복사했어요!':'복사 실패';setTimeout(()=>{b.textContent=old},2200);
 }
 $('shareBtn').addEventListener('click',()=>{sfx('click');shareResult()});
+$('rushShare').addEventListener('click',()=>{sfx('click');shareResult($('rushShare'))});
 let inviteArmed=false;
 const noInviteToday=()=>{try{return localStorage.getItem('tk_noInvite')===todayKey()}catch(e){return false}};
 const playedChallenge=()=>prog.open>1||Object.keys(prog.stars).length>0||(prog.extra||[]).length>0;
@@ -1169,31 +1174,31 @@ function check(){
   $('crit').innerHTML=[[1,'퍼즐 완성'],[fast,`목표 시간 ${fmt(goal)} 안에 성공`],[clean,'실수·도움 없이 성공']]
     .map(([ok,x])=>`<li class="${ok?'ok':''}"><span>★</span>${x}</li>`).join('');
   $('cheer').hidden=!fast;
-  if(fast)$('cheer').innerHTML=`<b>목표 시간 성공!</b>목표보다 ${goal-s>=60?`${(goal-s)/60|0}분 ${(goal-s)%60}초`:`${goal-s}초`} 빨랐어요. 정말 대단해요!`;
+  if(fast)$('cheer').innerHTML=`<b>목표보다 ${goal-s>=60?`${(goal-s)/60|0}분 ${(goal-s)%60}초`:`${goal-s}초`} 빨랐어요!</b>`;
   const bk=mode==='challenge'?'c'+stage:mode==='daily'?'d'+todayKey():'p'+lv;prog.best=prog.best||{};
   const prev=prog.best[bk],rec=prev===undefined||s<prev;if(rec){prog.best[bk]=s;saveProg()}
   const recTxt=prev===undefined?' 첫 기록이에요!':rec?` 신기록! (이전 ${fmt(prev)})`:` 최고 기록은 ${fmt(prev)}이에요.`;
   if(rec&&prev!==undefined){$('cheer').hidden=false;$('cheer').innerHTML=`<b>신기록!</b>이전 기록 ${fmt(prev)}보다 ${prev-s}초 빨라졌어요.`+(fast?' 목표 시간도 성공!':'')}
   shareTxt=`토끼도쿠 ${mode==='daily'?'오늘의 퍼즐':mode==='challenge'?stage+'단계':LV[lv].name} ${'★'.repeat(stars)} ${t} 🐰 같이 도전해요!`;
-  const detail=`${t} · 실수 ${mistakes}번 · 힌트 ${help}번.${recTxt}`;
+  const detail=`${t} · 실수 ${mistakes}번 · 힌트 ${help}번`,recLn=recTxt.trim();
   if(mode==='daily'){
     const k=todayKey(),peeked=daily.seen===k&&!daily.done[k],first=!daily.done[k]&&!peeked,cw0=walletCarrots();
     if(first){daily.done[k]={t:s};daily.last=k;saveDaily()}
     $('stars').textContent=first?'🥕':'✔';$('crit').innerHTML='';shareTxt=`토끼도쿠 오늘의 퍼즐 ${t} 🥕 같이 도전해요!`;
     $('winTitle').textContent=first?'출석 당근 받았어요!':'오늘의 퍼즐 완료!';
-    $('winMsg').textContent=detail+(first?` 연속 ${streak()}일째 출석했어요!`:peeked?' 오늘은 정답을 봐서 당근을 받을 수 없어요. 내일 다시 도전해요!':' 오늘 당근은 이미 받았어요.')+(()=>{const nw=OUTFITS.filter(o=>o[3]==='stamp'&&!owns(o[0])&&o[2]>cw0&&o[2]<=walletCarrots()).map(o=>o[1]);return nw.length?` 이제 꾸미기에서 ${nw.join(', ')} 옷을 살 수 있어요!`:''})();
+    $('winMsg').innerHTML=winLines([detail+(recLn?'. '+recLn:''),first?`연속 ${streak()}일째 출석했어요!`:peeked?'오늘은 정답을 봐서 당근을 받을 수 없어요. 내일 다시 도전해요!':'오늘 당근은 이미 받았어요.',`<b>🥕 ${first?'당근 +1개 · ':''}보유 당근 ${walletCarrots()}개</b>`,buyHint('stamp')]);
     if(first||daily.done[k])pushRecord('daily',k,Math.max(3,s),1);
     $('nextBtn').textContent='출석 달력 보기';calNew=first?k:'';syncDaily();
   }else if(mode==='challenge'){
-    const sw0=walletStars(),firstClear=!(prog.stars[stage]>0);prog.stars[stage]=Math.max(prog.stars[stage]||0,stars);if(stage<NST){if(stage>=prog.open)prog.open=stage+1;else if(!isOpen(stage+1))(prog.extra=prog.extra||[]).push(stage+1)}saveProg();
-    const newly=OUTFITS.filter(o=>o[3]!=='stamp'&&o[2]&&!owns(o[0])&&o[2]>sw0&&o[2]<=walletStars()).map(o=>o[1]);
+    const prevSt=prog.stars[stage]||0,firstClear=!(prevSt>0);prog.stars[stage]=Math.max(prog.stars[stage]||0,stars);if(stage<NST){if(stage>=prog.open)prog.open=stage+1;else if(!isOpen(stage+1))(prog.extra=prog.extra||[]).push(stage+1)}saveProg();
     pushRecord('stage','s'+stage,Math.max(3,s),stars);
     $('winTitle').textContent=stage===NST?`${NST}단계 모두 클리어!`:`${stage}단계 클리어!`;
-    $('winMsg').textContent=detail+(stage<NST?` ${stage+1}단계가 열렸어요.`:' 마지막 단계까지 해냈어요!')+(newly.length?` 이제 꾸미기에서 ${newly.join(', ')} 옷을 살 수 있어요!`:'');
+    const gain=Math.max(0,stars-prevSt);
+    $('winMsg').innerHTML=winLines([detail+(recLn?'. '+recLn:''),stage<NST?`${stage+1}단계가 열렸어요.`:'마지막 단계까지 해냈어요!',`<b>⭐ ${gain?`별 +${gain}개 · `:''}보유 별 ${walletStars()}개</b>`+(gain?'':'<br><small>이 단계는 이미 별을 받았어요. 더 많은 별을 받으면 늘어나요.</small>'),buyHint('star')]);
     $('nextBtn').textContent=stage===NST?'단계 목록 보기':'다음 단계';syncStage();
     if(firstClear&&stage%5===0&&stage/5<=FRIENDS.length){const si=stage/5-1;setTimeout(()=>{if(won&&mode==='challenge')showStoryNew(si)},1900)}
   }else{
-    $('winTitle').textContent=TH().win;$('nextBtn').textContent='다음 문제';$('winMsg').textContent=detail;
+    $('winTitle').textContent=TH().win;$('nextBtn').textContent='다음 문제';$('winMsg').innerHTML=winLines([detail+(recLn?'. '+recLn:'')]);
   }
   say(fast?'목표 시간 성공! <b>최고예요!</b>':'성공! 토끼들이 <b>집</b>을 찾았어요');
   setTimeout(()=>{$('winOv').classList.add('on');if(fast||(rec&&prev!==undefined)){sfx('cheer');confetti()}},900);
@@ -1421,7 +1426,7 @@ function rushStop(){
   document.body.classList.remove('rushing');$('rushCd').hidden=true;$('rushOv').classList.remove('on');$('rushBar').hidden=true;
 }
 function updateRush(rem){
-  const r=rush&&rush.on?Math.max(0,rem):RUSH_SEC*1000;
+  const r=rush&&(rush.on||rush.fin)?Math.max(0,rem):RUSH_SEC*1000;
   $('rushT').textContent=fmt(Math.ceil(r/1000));$('rushS').textContent=rush?rush.score:0;
   $('rushP').style.width=Math.min(100,r/(RUSH_SEC*10))+'%';$('rushT').classList.toggle('low',!!(rush&&rush.on)&&r<=10000&&r>0);
 }
@@ -1444,18 +1449,22 @@ function rushSolved(){
 }
 function rushFinish(){
   if(!rush||!rush.on)return;
-  rush.on=false;clearInterval(rushIv);rushIv=0;won=true;board.inert=true;updateRush(0);
-  const b=rushBest(),score=rush.score,nb=score>b.best&&score>0;
+  rush.on=false;rush.fin=true;clearInterval(rushIv);rushIv=0;won=true;board.inert=true;updateRush(0);
+  const b=rushBest(),score=rush.score,nb=score>b.best&&score>0,nc=bestCombo>=3&&bestCombo>b.combo;
   try{localStorage.setItem('tk_rush',JSON.stringify({best:Math.max(b.best,score),combo:Math.max(b.combo,bestCombo)}))}catch(e){}
+  if(score>0)pushRush(Math.max(b.best,score),Math.max(b.combo,bestCombo));
   sfx('cheer');
   $('rushRab').innerHTML=rabbitSVG({carrot:score>=3,sleep:score===0});
   $('rushTitle').textContent=score?`${score}판 성공!`:'아쉬워요!';
-  $('rushSub').textContent=nb?`🎉 새 기록이에요! (이전 최고 ${b.best}판)`:`이 기기 최고 기록 ${Math.max(b.best,score)}판`;
-  $('rushCombo').hidden=bestCombo<3;$('rushCombo').textContent=`🔥 이번 최고 콤보 ×${bestCombo}`;
+  $('rushSub').textContent=nb?(b.best?`🎉 새 기록이에요! (이전 최고 ${b.best}판)`:'🎉 첫 기록이에요!'):`최고 기록 ${Math.max(b.best,score)}판 · 이번 ${score}판`;
+  $('rushCombo').hidden=bestCombo<3;$('rushCombo').textContent=`🔥 이번 최고 콤보 ×${bestCombo}`+(nc?(b.combo?` · 새 콤보 기록! (이전 ×${b.combo})`:' · 새 콤보 기록!'):b.combo>bestCombo?` · 최고 ×${b.combo}`:'');
+  $('rushNote').textContent=me?'타임어택은 별·당근 대신 기록으로 겨뤄요!':'로그인하면 이 기록이 랭킹에 올라가요. (타임어택은 별·당근이 없어요)';
+  shareTxt=`토끼도쿠 타임어택 ${score}판${bestCombo>=3?` 🔥×${bestCombo}`:''} 🐰 같이 도전해요!`;
   rushTm.push(setTimeout(()=>{$('rushOv').classList.add('on');if(nb)confetti()},500));
 }
 $('rushAgain').addEventListener('click',()=>{initAudio();sfx('place');rushBegin()});
 $('rushExit').addEventListener('click',()=>{sfx('click');$('rushOv').classList.remove('on');showHome()});
+$('rushRank').addEventListener('click',()=>{initAudio();sfx('click');rankTab='rush';openRank()});
 /* ---------- 이야기와 토끼 친구 (5단계 클리어마다 1개, 총 10개) ---------- */
 const FRIENDS=[
  ['콩이','#ffffff','단풍 숲','단풍 숲에서 아기 토끼 콩이가 길을 잃었어요.|"우리 집은 어디일까?"|울타리를 하나씩 따라가 보기로 했어요.'],
@@ -1719,6 +1728,15 @@ async function pushRecord(kind,key,seconds,stars){
     await sb.from('records').upsert(row);
   }catch(e){}
 }
+async function pushRush(best,combo){
+  if(!sb||!me)return;
+  try{
+    const{data:old}=await sb.from('rush_records').select('best,combo').eq('user_id',me.id).maybeSingle();
+    const row={user_id:me.id,best:Math.min(99,Math.max(old?old.best:0,best)),combo:Math.min(999,Math.max(old?old.combo:0,combo)),updated_at:new Date().toISOString()};
+    if(row.best<1||(old&&row.best===old.best&&row.combo===old.combo))return;
+    await sb.from('rush_records').upsert(row);
+  }catch(e){}
+}
 /* 로그인 전에 이 기기에서 깬 도전 기록도 함께 올려요 */
 /* ---------- 진행 기록 서버 저장 (로그인한 사람만) ---------- */
 const stateSnap=()=>({v:1,prog:{v50:1,legacy:prog.legacy|0,open:prog.open,stars:prog.stars,best:prog.best,extra:prog.extra||[],spent:prog.spent|0,starSpent:prog.starSpent|0,log:prog.log||[],owned:prog.owned||[],shop:1},daily:{done:daily.done,spent:daily.spent|0,seen:daily.seen||'',last:daily.last||''},skin:{theme:skin.theme,t:skin.t?1:0,worn:skin.worn||{},outfit:(()=>{const w=wornNow(),k=SLOTS.map(x=>w[x]).find(x=>x&&slotOf(x)&&x!==TH().acc);return skin.t&&!k?'auto':(k||'none')})()}});
@@ -1780,6 +1798,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 async function syncLocalToServer(){
   if(!sb||!me)return;
   for(const k in prog.stars){const t=(prog.best||{})['c'+k];if(t!==undefined)await pushRecord('stage','s'+k,Math.max(3,t),prog.stars[k])}
+  const rb=rushBest();if(rb.best>0)await pushRush(rb.best,rb.combo);
 }
 async function drawRank(){
   document.querySelectorAll('.rtab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rankTab));
@@ -1790,13 +1809,18 @@ async function drawRank(){
     let rows=[];
     const stTab=document.querySelector('.rtab[data-r=stage]');if(stTab)stTab.textContent=`${stage}단계 순위`;
     if(rankTab==='stars'){sub.textContent=`도전 ${NST}단계에서 모은 별이 많은 순서예요`;
-      const{data}=await sb.from('star_rank').select('username,stars,cleared').order('stars',{ascending:false}).order('cleared',{ascending:false}).limit(30);
-      rows=(data||[]).map(r=>[r.username,`★ ${r.stars} · ${r.cleared}단계`])}
+      let q=await sb.from('star_rank').select('username,stars,cleared,total_sec').order('stars',{ascending:false}).order('cleared',{ascending:false}).order('total_sec',{ascending:true}).order('username').limit(30);
+      if(q.error)q=await sb.from('star_rank').select('username,stars,cleared').order('stars',{ascending:false}).order('cleared',{ascending:false}).order('username').limit(30);
+      rows=(q.data||[]).map(r=>[r.username,`★ ${r.stars} · ${r.cleared}단계`,`${r.stars}|${r.cleared}|${r.total_sec===undefined?'':r.total_sec}`])}
+    else if(rankTab==='rush'){sub.textContent=`타임어택(${RUSH_SEC}초)에서 가장 많이 푼 판 수 순서예요`;
+      const{data}=await sb.from('rush_records').select('best,combo,profiles(username)').order('best',{ascending:false}).order('combo',{ascending:false}).order('updated_at').limit(30);
+      rows=(data||[]).map(r=>[r.profiles?r.profiles.username:'?',`${r.best}판${r.combo>=3?` · 🔥×${r.combo}`:''}`,`${r.best}|${r.combo}`])}
     else{const isD=rankTab==='daily',key=isD?todayKey():'s'+stage;
       sub.textContent=isD?`${new Date().getMonth()+1}월 ${new Date().getDate()}일 오늘의 퍼즐, 빨리 푼 순서예요`:`도전 ${stage}단계, 빨리 푼 순서예요`;
       const{data}=await sb.from('records').select('seconds,stars,profiles(username)').eq('kind',isD?'daily':'stage').eq('key',key).order('seconds').limit(30);
-      rows=(data||[]).map(r=>[r.profiles?r.profiles.username:'?',`${fmt(r.seconds)}${isD?' · 🥕':' · '+'★'.repeat(r.stars)}`])}
-    L.innerHTML=rows.length?rows.map(([n,v],i)=>`<li class="${me&&n===me.name?'me':''}"><b>${i+1}</b><span>${esc(n)}</span><em>${esc(v)}</em></li>`).join(''):'<li class="empty">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>';
+      rows=(data||[]).map(r=>[r.profiles?r.profiles.username:'?',`${fmt(r.seconds)}${isD?' · 🥕':' · '+'★'.repeat(r.stars)}`,`${r.seconds}`])}
+    let rk=0,pk=null;const ranks=rows.map((r,i)=>{if(r[2]!==pk){rk=i+1;pk=r[2]}return rk});
+    L.innerHTML=rows.length?rows.map(([n,v],i)=>`<li class="${me&&n===me.name?'me':''}"><b>${ranks[i]}</b><span>${esc(n)}</span><em>${esc(v)}</em></li>`).join(''):'<li class="empty">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</li>';
   }catch(e){L.innerHTML='<li class="empty">랭킹을 불러오지 못했어요</li>'}
 }
 async function openRank(){
@@ -1960,6 +1984,15 @@ $('otg').addEventListener('click',e=>{const b=e.target.closest('.ot');if(!b)retu
 $('slotTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-sl]');if(!b)return;sfx('click');skinSlot=b.dataset.sl;openSkin()});
 $('offBtn').addEventListener('click',()=>{skin.worn={};skin.t=0;sfx('click');applySkin(true);openSkin()});
 let buyK='';
+const winLines=a=>a.filter(Boolean).map(x=>`<span class="wm">${x}</span>`).join('');
+function buyHint(kind){
+  const st=kind==='stamp',w=st?walletCarrots():walletStars(),unit=st?'당근':'별';
+  const left=OUTFITS.filter(o=>(o[3]==='stamp')===st&&o[2]&&!owns(o[0])).sort((a,b)=>a[2]-b[2]);
+  const aff=left.filter(o=>o[2]<=w);
+  if(aff.length){const nm=aff.slice(0,2).map(o=>o[1]).join(', ')+(aff.length>2?` 외 ${aff.length-2}개`:'');return `꾸미기에서 ${jo(nm,'을','를')} 살 수 있어요!`}
+  if(left.length)return `${unit} ${left[0][2]-w}개만 더 모으면 ${jo(left[0][1],'을','를')} 살 수 있어요.`;
+  return '';
+}
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
 function openBuy(k){
   const o=OUTFITS.find(x=>x[0]===k);if(!o)return;sfx('click');buyK=k;
