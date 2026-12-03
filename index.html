@@ -246,6 +246,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 .buddy:hover svg,.buddy:active svg{transform:translateY(-6px) rotate(-4deg)}
 .bubble{position:relative;flex:1;background:var(--card);border-radius:18px;padding:12px 14px;min-height:64px;font-size:16px;box-shadow:0 4px 0 #0005}
 .bubble::before{content:"";position:absolute;left:-10px;bottom:18px;border:10px solid transparent;border-right-color:var(--card);border-left:0}
+.bubble.long .bt{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
 .bubble{display:flex;align-items:center}.bt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bubble b{font-family:Jua;font-weight:400;color:var(--carrotD)}
 .tools{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
@@ -1024,7 +1025,7 @@ let combo=0,bestCombo=0,rush=null,rushIv=0,rushTm=[];
 let lv='easy',N=5,P,cells,tool=2,hints=0,lastHintKey='',start=0,timer=null,won=false,started=false;
 const board=$('board');
 let rmTm=0;
-const say=h=>{$('bubble').innerHTML=`<span class="bt">${h}</span>`;if(mode==='rush'){const m=$('rushMsg');m.innerHTML=h;clearTimeout(rmTm);rmTm=setTimeout(()=>{m.innerHTML=''},1800)}};
+const say=(h,long)=>{$('bubble').classList.toggle('long',!!long);$('bubble').innerHTML=`<span class="bt">${h}</span>`;if(mode==='rush'){const m=$('rushMsg');m.innerHTML=h;clearTimeout(rmTm);rmTm=setTimeout(()=>{m.innerHTML=''},1800)}};
 const near=(a,b,c,d)=>Math.abs(a-c)<2&&Math.abs(b-d)<2;
 
 function newGame(){
@@ -1223,6 +1224,47 @@ function confetti(){
 }
 
 /* ---------- 힌트 ---------- */
+/*DEDUCE*/
+function deduce(g,n,rs,cname){
+  const near=(a,b,c,d)=>Math.abs(a-c)<=1&&Math.abs(b-d)<=1;
+  const rg=[...Array(n).keys()],cand=rg.map(()=>rg.map(()=>true)),isR=rg.map(()=>rg.map(()=>false));
+  const units=[];
+  for(let k=0;k<n;k++){const a=[];for(const r of rg)for(const c of rg)if(g[r][c]===k)a.push([r,c]);units.push({kind:'f',id:k,cells:a,name:`<b>${cname(k)} 울타리</b>`})}
+  for(const r of rg)units.push({kind:'r',id:r,cells:rg.map(c=>[r,c]),name:`<b>${r+1}번째 가로줄</b>`});
+  for(const c of rg)units.push({kind:'c',id:c,cells:rg.map(r=>[r,c]),name:`<b>${c+1}번째 세로줄</b>`});
+  const F=units.slice(0,n),L=units.slice(n);
+  const clash=(r,c,a,b)=>a===r||b===c||g[a][b]===g[r][c]||near(a,b,r,c);
+  const place=(r,c)=>{isR[r][c]=true;for(const a of rg)for(const b of rg)if(clash(r,c,a,b))cand[a][b]=false};
+  const done=u=>u.cells.some(([r,c])=>isR[r][c]);
+  const co=u=>u.cells.filter(([r,c])=>cand[r][c]);
+  const inU=(u,[r,c])=>u.cells.some(([a,b])=>a===r&&b===c);
+  for(const[r,c]of rs)place(r,c);
+  const steps=[];
+  for(let it=0;it<80;it++){
+    let st=null;
+    for(const u of units){if(done(u))continue;const cs=co(u);if(cs.length===1){st={t:'single',u,cell:cs[0]};break}}
+    if(!st)for(const f of F){if(st)break;if(done(f))continue;const cs=co(f);if(cs.length<2)continue;
+      for(const key of[0,1]){if(cs.every(x=>x[key]===cs[0][key])){const line=units[n+(key?n:0)+cs[0][key]],el=co(line).filter(x=>!inU(f,x));if(el.length){st={t:'conf',u:f,line,el};break}}}}
+    if(!st)for(const l of L){if(st)break;if(done(l))continue;const cs=co(l);if(cs.length<2)continue;
+      if(cs.every(([r,c])=>g[r][c]===g[cs[0][0]][cs[0][1]])){const f=F[g[cs[0][0]][cs[0][1]]];if(done(f))continue;const el=co(f).filter(x=>!inU(l,x));if(el.length)st={t:'conf2',u:l,f,el}}}
+    if(!st)for(const x of rg.flatMap(r=>rg.map(c=>[r,c]))){if(st)break;if(!cand[x[0]][x[1]])continue;
+      for(const h of units){if(done(h)||inU(h,x))continue;const hc=co(h);
+        if(hc.length&&hc.every(([a,b])=>clash(x[0],x[1],a,b))){st={t:'look',x,h,el:[x]};break}}}
+    if(!st)for(const x of rg.flatMap(r=>rg.map(c=>[r,c]))){if(st)break;if(!cand[x[0]][x[1]])continue;
+      const cd=cand.map(a=>a.slice()),ir=isR.map(a=>a.slice()),pl=(r,c)=>{ir[r][c]=true;for(const a of rg)for(const b of rg)if(clash(r,c,a,b))cd[a][b]=false};
+      pl(x[0],x[1]);let dead=null;
+      for(let k=0;k<n*2&&!dead;k++){let moved=false;
+        for(const u of units){if(u.cells.some(([r,c])=>ir[r][c]))continue;const cs=u.cells.filter(([r,c])=>cd[r][c]);
+          if(!cs.length){dead=u;break}if(cs.length===1){pl(cs[0][0],cs[0][1]);moved=true}}
+        if(!moved)break}
+      if(dead)st={t:'trial',x,h:dead,el:[x]}}
+    if(!st)break;
+    steps.push(st);
+    if(st.t==='single')place(st.cell[0],st.cell[1]);else for(const[r,c]of st.el)cand[r][c]=false;
+  }
+  return steps;
+}
+/*END*/
 function groups(){
   const gs=[],g=P.g;
   for(let k=0;k<N;k++){const a=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(g[r][c]===k)a.push([r,c]);gs.push({name:`<b>${COLORS[k][0]} 울타리</b>`,cells:a})}
@@ -1239,17 +1281,18 @@ function findHint(){
   if(wrong)return{msg:'반짝이는 토끼 <b>자리가 틀렸어요</b>',cells:[K(wrong)],tool:2};
   if(!rs.length&&cells.flat().every(v=>v===0)&&lastHintKey==='')
     {/* 첫 힌트는 아래 규칙 추리로 */}
-  const gs=groups(),has=gc=>gc.some(([r,c])=>cells[r][c]===2);
-  const cand=gc=>gc.filter(([r,c])=>cells[r][c]!==2&&!blockedBy(rs,r,c));
-  for(const g of gs){if(has(g.cells))continue;const cs=cand(g.cells);
-    if(cs.length===1)return{msg:`${g.name}엔 <b>여기 한 곳</b>뿐!`,cells:[K(cs[0])],group:g.cells.map(K),tool:2}}
-  for(const g of gs){if(has(g.cells))continue;const cs=cand(g.cells);
-    for(const[r,c]of cs){const t=[...rs,[r,c]];
-      for(const h of gs){if(h===g||has(h.cells)||h.cells.some(([a,b])=>a===r&&b===c))continue;
-        if(h.cells.every(([a,b])=>blockedBy(t,a,b))&&cells[r][c]!==1)
-          return{msg:`여기는 <b>X</b>! ${h.name} 자리가 사라져요`,cells:[K([r,c])],group:h.cells.map(K),tool:1}}}}
+  const K2=([r,c])=>r+','+c,ln=l=>l.kind==='r'?`<b>${l.id+1}번째 가로줄</b>`:`<b>${l.id+1}번째 세로줄</b>`;
+  for(const st of deduce(P.g,N,rs,k=>COLORS[k][0])){
+    if(st.t==='single'){const[r,c]=st.cell;
+      return{msg:`${st.u.name}에서 토끼가 올 수 있는 칸은 <b>여기 하나</b>뿐이에요. 다른 칸은 놓을 수 없어요.`,cells:[K2(st.cell)],group:st.u.cells.map(K2),tool:2,long:1}}
+    const todo=st.el.filter(([r,c])=>cells[r][c]!==1);if(!todo.length)continue;
+    if(st.t==='conf')return{msg:`${st.u.name} 토끼는 ${ln(st.line)}에만 올 수 있어요. 그래서 이 줄의 다른 색 칸은 <b>X</b>!`,cells:todo.map(K2),group:st.u.cells.map(K2),tool:1,long:1};
+    if(st.t==='conf2')return{msg:`${st.u.name} 토끼는 ${st.f.name} 안에만 올 수 있어요. 그래서 그 울타리의 다른 칸은 <b>X</b>!`,cells:todo.map(K2),group:st.u.cells.map(K2),tool:1,long:1};
+    if(st.t==='trial')return{msg:`여기에 놓으면 줄줄이 막혀서 ${st.h.name} 토끼 자리가 사라져요. 그래서 <b>X</b>!`,cells:todo.map(K2),group:st.h.cells.map(K2),tool:1,long:1};
+    return{msg:`여기에 놓으면 ${st.h.name} 토끼 자리가 모두 사라져요. 그래서 여기는 <b>X</b>!`,cells:todo.map(K2),group:st.h.cells.map(K2),tool:1,long:1};
+  }
   for(let r=0;r<N;r++)if(cells[r][P.sol[r]]!==2)
-    return{msg:`살짝 알려 줄게요. 여기가 <b>토끼 집</b>!`,cells:[K([r,P.sol[r]])],tool:2};
+    return{msg:`생각으로 찾기 어려운 곳이에요. 여기가 <b>토끼 집</b>!`,cells:[K([r,P.sol[r]])],tool:2,long:1};
   return{msg:'다 했어요!',cells:[]};
 }
 let hlTimer;
@@ -1260,8 +1303,8 @@ function showHint(fromHover){
   if(key!==lastHintKey&&hints>=HINT_MAX){if(!fromHover){initAudio();sfx('click')}say('쿨쿨… 힌트 <b>3번</b>을 다 썼어요');return}
   const h=findHint();
   if(key!==lastHintKey){hints++;lastHintKey=key;syncBuddy()}
-  if(!fromHover)initAudio();sfx('hint');if(h.tool&&h.tool!==tool){tool=h.tool;$('tRabbit').setAttribute('aria-pressed',tool===2);$('tX').setAttribute('aria-pressed',tool===1);syncCursor()}say(h.msg);render(h);
-  clearTimeout(hlTimer);hlTimer=setTimeout(()=>{if(!won)render()},3200);
+  if(!fromHover)initAudio();sfx('hint');if(h.tool&&h.tool!==tool){tool=h.tool;$('tRabbit').setAttribute('aria-pressed',tool===2);$('tX').setAttribute('aria-pressed',tool===1);syncCursor()}say(h.msg,h.long);render(h);
+  clearTimeout(hlTimer);hlTimer=setTimeout(()=>{if(!won)render()},6000);
 }
 let hoverT;
 $('buddy').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(hoverT);hoverT=setTimeout(()=>showHint(true),600)}});
@@ -1603,7 +1646,7 @@ function showHome(){initAudio();sfx('click');drawHome();syncHmDex();$('home').cl
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){try{localStorage.setItem('tk_seen','1')}catch(e){}leaveHome();if(m==='rush'||mode!==m)setMode(m);else syncCover();syncModeChip()}
 $('homeBtn').addEventListener('click',showHome);
-const APP_VER='1.2.0',APP_BUILD='20251203-4';
+const APP_VER='1.2.0',APP_BUILD='20261204-1';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
 $('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
 $('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
