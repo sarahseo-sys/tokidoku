@@ -542,7 +542,7 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
     <div><dt>빌드번호</dt><dd id="infoBuild"></dd></div>
     <div><dt>개발자</dt><dd>sarah</dd></div>
   </dl>
-  <a class="act main infoask" id="infoAsk" href="https://pf.kakao.com/_xoCaeX/chat" target="_blank" rel="noopener noreferrer">의견 보내기</a>
+  <a class="act main infoask" id="infoAsk" href="https://pf.kakao.com/_xoCaeX" target="_blank" rel="noopener noreferrer">의견 보내기</a>
   <p class="snote">카카오톡 채널 채팅으로 이어져요.</p>
 </div></div>
 
@@ -1721,7 +1721,7 @@ function showHome(){initAudio();sfx('click');drawHome();syncHmDex();$('home').cl
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){try{localStorage.setItem('tk_seen','1')}catch(e){}leaveHome();if(m==='rush'||mode!==m)setMode(m);else syncCover();syncModeChip()}
 $('homeBtn').addEventListener('click',showHome);
-const APP_VER='1.2.0',APP_BUILD='20261204-3';
+const APP_VER='1.2.0',APP_BUILD='20261204-4';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
 $('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
 $('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
