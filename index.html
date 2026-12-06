@@ -13,14 +13,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="토끼도쿠">
-<meta name="description" content="토끼가 따뜻한 집을 찾도록 도와주세요! 가로·세로·같은 색 울타리마다 한 마리씩. 50단계 도전과 오늘의 퍼즐, 로그인 없이 바로 시작해요.">
+<meta name="description" content="토끼가 따뜻한 집을 찾도록 도와주세요! 가로·세로·같은 색 울타리마다 한 마리씩. 토끼 모험과 오늘의 퍼즐, 로그인 없이 바로 시작해요.">
 <link rel="canonical" href="https://tokidoku.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="토끼도쿠">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://tokidoku.vercel.app/">
 <meta property="og:title" content="토끼도쿠 - 토끼 집 찾기 퍼즐 게임">
-<meta property="og:description" content="가로·세로·같은 색 울타리마다 토끼 한 마리! 50단계 도전과 오늘의 퍼즐, 로그인 없이 바로 시작해요.">
+<meta property="og:description" content="가로·세로·같은 색 울타리마다 토끼 한 마리! 토끼 모험과 오늘의 퍼즐, 로그인 없이 바로 시작해요.">
 <meta property="og:image" content="https://tokidoku.vercel.app/og-image.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <meta property="og:image:alt" content="토끼 얼굴 그림과 토끼도쿠 제목">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="토끼도쿠 - 토끼 집 찾기 퍼즐 게임">
-<meta name="twitter:description" content="가로·세로·같은 색 울타리마다 토끼 한 마리! 50단계 도전과 오늘의 퍼즐.">
+<meta name="twitter:description" content="가로·세로·같은 색 울타리마다 토끼 한 마리! 토끼 모험과 오늘의 퍼즐.">
 <meta name="twitter:image" content="https://tokidoku.vercel.app/og-image.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -423,6 +423,7 @@ button:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.acch svg{transition:none}}
 
 .dexb{width:100%;margin:8px 0 4px;min-height:46px;font-size:17px}
+.doneBox{margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:#fff3c4;border:2px solid #f0c94a;text-align:center}.doneBox p{margin:0 0 8px;font-weight:700;word-break:keep-all}.doneBox div{display:flex;gap:8px}.doneBox .act{flex:1;min-height:44px;font-size:16px;padding:0 8px;white-space:nowrap}
 .modal.dex{position:relative;max-width:360px}.modal.dex h2{margin:0 0 2px}.dexsub{margin:0 0 10px;font-size:14px;color:var(--soft)}
 .dexg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .dexc{background:#f1e6d8;border-radius:14px;padding:6px 0 8px;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--ink)}
@@ -466,7 +467,7 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
   <div class="modesw">
     <button type="button" class="modechip" id="modeChip" aria-haspopup="true" aria-expanded="false" aria-controls="modeMenu"><span id="modeChipTxt">연습 게임</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="modemenu" id="modeMenu" hidden role="group" aria-label="다른 게임으로 바꾸기">
-      <button class="mode" data-mode="challenge" aria-pressed="false">도전 50단계</button>
+      <button class="mode" data-mode="challenge" aria-pressed="false">토끼 모험</button>
       <button class="mode" data-mode="daily" aria-pressed="false">오늘의 퍼즐</button>
       <button class="mode" data-mode="rush" aria-pressed="false">⏱ 타임어택</button>
       <button class="mode" data-mode="practice" aria-pressed="false">연습 게임</button>
@@ -549,7 +550,7 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
 <div class="overlay" id="modeOv"><div class="modal modesel" role="dialog" aria-labelledby="modeTitle">
   <button class="howClose" id="modeClose" aria-label="모드 선택 닫기">✕</button>
   <h2 id="modeTitle">게임 모드 선택</h2>
-  <button class="mbtn m2" type="button" data-pick="challenge"><b>도전 50단계</b><small>이야기와 토끼 친구를 만나요</small></button>
+  <button class="mbtn m2" type="button" data-pick="challenge"><b>토끼 모험</b><small>이야기와 토끼 친구를 만나요</small></button>
   <button class="mbtn m3" type="button" data-pick="daily"><b>오늘의 퍼즐</b><small>하루 한 문제 · 당근</small></button>
   <button class="mbtn m1" type="button" data-pick="rush"><b>⏱ 타임어택</b><small>90초, 풀수록 조금씩 커져요</small></button>
   <button class="practicelink" type="button" data-pick="practice">연습하기</button>
@@ -574,11 +575,12 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
 
 <div class="overlay" id="stageOv"><div class="modal stages" role="dialog" aria-labelledby="stTitle">
   <button class="howClose" id="stageClose" aria-label="단계 목록 닫기">✕</button>
-  <h2 id="stTitle">도전 50단계</h2>
+  <h2 id="stTitle">토끼 모험</h2>
   <p id="stageSum" style="margin:0"></p>
+  <div class="doneBox" id="doneBox" hidden><p>🏆 토끼 모험을 모두 마쳤어요!<br>이제 이 게임들에 도전해 보세요.</p><div><button class="act main" id="doneDaily" type="button">오늘의 퍼즐</button><button class="act main" id="doneRush" type="button">⏱ 타임어택</button></div></div>
   <button class="act dexb" id="dexBtn" type="button"></button>
   <div class="sgrid" id="sgrid"></div>
-  <button class="wipe" id="wipeBtn">도전 기록 지우기</button>
+  <button class="wipe" id="wipeBtn">모험 기록 지우기</button>
 </div></div>
 
 <div class="overlay" id="skinOv"><div class="modal skin" role="dialog" aria-labelledby="skinTitle">
@@ -602,7 +604,7 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
     <button class="acch" id="accBtn" type="button" aria-expanded="false" aria-controls="accBody"><span>별·당근 모으는 방법</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div id="accBody" hidden>
     <p class="hd2">⭐ 별 모으기</p>
-    <p>도전 50단계에서 별을 모을 수 있어요. (1단계 최대 3개)</p>
+    <p>토끼 모험에서 별을 모을 수 있어요. (1단계 최대 3개)</p>
     <ul>
       <li>성공하면 별 1개</li>
       <li>목표 시간 안에 성공하면 +별 1개</li>
@@ -675,9 +677,9 @@ body.rushing .helper{display:none}body.rushing .status{background:transparent;bo
 </div></div>
 <div class="overlay" id="inviteOv"><div class="modal" role="dialog" aria-labelledby="invTitle">
   <div id="invRabbit"></div>
-  <h2 id="invTitle">50단계 도전할까요?</h2>
+  <h2 id="invTitle">토끼 모험을 떠나 볼까요?</h2>
   <p>연습을 잘했어요! 1단계부터 점점 어려워지고,<br>풀수록 별이 모여요.</p>
-  <button class="act main" id="invYes">좋아요, 도전할래요</button>
+  <button class="act main" id="invYes">좋아요, 떠날래요</button>
   <button class="act" id="invNo">아니요, 연습할래요</button>
 </div></div>
 <div class="overlay" id="failOv"><div class="modal">
@@ -769,15 +771,17 @@ function pickGivens(p,n,k){const size={};p.g.flat().forEach(x=>size[x]=(size[x]|
 const GIVE_AT=3;const hintMax=()=>N>=8?5:N===7?4:3;
 /* 도전 100단계: [크기, 울타리 배치, 정답 칸, 미리 놓는 토끼의 줄] — 미리 만들어 정답이 하나뿐인지 검사한 문제 */
 const STAGES_ALL=[[5,"0011233122333423344233444","02413","34"],[5,"1100011220122231142344443","30241","12"],[5,"2000020001221112233124433","24031","02"],[5,"1000012000222302433344333","30241","03"],[5,"1111031111312223442233444","41302","12"],[5,"1000012203112334444344433","30241","43"],[5,"1100011110241004443344433","42031","1"],[5,"1110021111222332433324333","42031","3"],[5,"0000211202122223322233334","20314","2"],[5,"0000133021332243344433444","14203","3"],[5,"1000011110122203242434444","41302","0"],[5,"2000020114221443334434444","13024","4"],[6,"110002310202310222322222352442355544","315042","20"],[6,"122220112220332222322224355444355554","513042","25"],[6,"000001002211442231444231455555555555","152403","50"],[6,"000222000211000224030224335444355554","053142","02"],[6,"220000211300213333513333544443554443","420531","34"],[6,"000011000011222041332241355444554444","352041","04"],[6,"002222001122111322411322445522445555","025314","2"],[6,"110000111120331320333325443355333335","314205","3"],[6,"220001220111222144223144255544555544","350241","2"],[6,"220011220001223311222315425515425555","251304","2"],[6,"201111221111222411254433254444255554","130524","1"],[6,"204155204115224115244335244455445555","130425","5"],[6,"000000100003110223110333445533455553","203514","0"],[6,"111110111111121113224433444453455555","531402",""],[6,"022221002211222221422223444253444553","042513",""],[6,"330000322011332044333444555444555555","352041",""],[6,"222110221111222335222335444355444355","520314",""],[6,"100003120033122333112533445533455533","402513",""],[6,"000011020111021113333313445333445533","241503",""],[6,"110000111200111220141423444423554443","413520",""],[7,"0000022000122203312223333255433325544355554455556","1352046","52"],[7,"0000000220010020003002233336445333644553664446666","2405136","03"],[7,"3322110332211133222213354444555544455554445566666","6420513","54"],[7,"3300001332211133222136333333666444466644546666444","2641350","36"],[7,"5222033520003152444335244433526446356666666666666","4615302","63"],[7,"0000002100000213302221330244113444463334456655555","3052461","03"],[7,"1111110122311152333335266333556443356644336666444","6415302","31"],[7,"0000111333000133552223555242556624255666665666666","2640513","65"],[7,"0003111003333102233310243355624335566636556666665","0614253","3"],[7,"1110000110022011102201113322411633344165336666555","6153042","1"],[7,"0000011000001100201116222113642211564445556645555","3526140","0"],[7,"1112200511243354224435444443554466355544665554666","5136204","4"],[7,"2220033222033142003334444355444555546455556645555","3614250","5"],[7,"0022331002231102233330033344003544600556660006666","0613524","0"],[7,"2211100221113022113345113364555566455555665555666","5203614","5"],[7,"2000011220034122223412233344225334422536442253666","1603524","2"],[7,"3100000311000231110223355224335555435555556555555","4251630","5"],[7,"2222004222104422214442333444536344455636645666664","5302614","4"],[7,"0011112033111200331223333332433444244445664446666","1352046",""],[7,"4443300441300044333204433350433555563655556665555","6253041",""],[7,"1111002411132243333254553335455555545566654456666","4153026",""],[7,"1110000111103321114335551433555546655566665666666","5206413",""],[7,"0000111000221540222154442315466655566555556655555","3524061",""],[7,"0000221000221100222213222211344426133455663344666","1530246",""],[7,"0000333100023300002234402233444423655466365546666","2046315",""],[7,"3331110331122233322223444225333466533666556666555","6240351",""],[7,"2220011221111321133332243335444355566435556645555","3504261",""],[7,"2222210221111022314462231446255144655444465555566","6302415",""],[8,"1112000711220447112204771352447715555477555557775566677755667777","60315247","75"],[8,"2000111122222214222222442332224453552244555555465555666657556666","36427051","25"],[8,"3333021133322221353422223554442235444422554444225557646255776662","47503162","24"],[8,"1111140213114422331144223331142535355445353555556555577567777777","62715304","51"],[8,"1102224411133224771334247333344473335454733355547366656677666666","20647531","34"],[8,"2222110022221113222221132522111355641433556444735566667356666777","64173025","21"],[8,"0000000100002211000022335444226355444666756646667766666677666666","26473150","60"],[8,"0000000001132220113322204333322244453552446555224466552547765555","72640531","25"],[8,"2222200022000011255540132555443355544436555666665577666655776666","57063142","56"],[8,"1111120011112200111222203312242033444400374445006774755566777755","72613504","10"],[8,"1122200051112220511222005112443751224477555444776554447755444477","51364207","4"],[8,"4440000044410000455522334565333344653333646555336665773366777733","63571402","3"],[8,"4444442033441220334412223444455266444555664455556677577767777777","74602513","4"],[8,"1110000411111104211110042511134455556644555766645777766677777776","42057163","1"],[8,"2000111122200131424333314444333344333533443665534446555344666657","25140637","3"],[8,"0000044413002444332224443322444432224444332254463335577633777766","20316475","4"],[8,"1100002210033222333332423353224433555444335664447556644477566444","50736241","4"],[8,"2000111120111111201223112222333355543333555553335556563355566677","24063157","5"],[8,"3300000133000001335204013756644177556644775566667775766677777766","47306251","7"],[8,"5555555055521110552211105542333355444666577744665577446677774666","74253061","5"],[8,"0000111100011131200011312204133622044366555443665754636677546666","35064271","0"],[8,"0000001300203313002333332224333322444333644475536447775366677773","16273504","3"],[8,"0000011102211151022115510233555422655554666665777766677777777777","04137526","7"],[8,"0011111400001114222111142233331422233444222644556226677566666677","14025736","1"],[8,"2000000020230001222330052333305543335557333356573366666736666677","57130426",""],[8,"3000002233302221333062245377666453377644555776645577666455777666","37516042",""],[8,"0222111422331334222333442223333422334444255566445566666455555667","04136257",""],[8,"2664400022644011226440312264003166644555665555556677777766677777","57164203",""],[8,"3111220031122222333372246377774466557747665577776657777766577777","72516304",""],[8,"1122222011211122411132224443332543335555443555554466555566665575","71530426",""],[8,"0000111100222441002555443325544462255544665555576667777766677777","37206415",""],[8,"3333310733321107322245573324455722244457222445576644777767777777","64203517",""],[8,"3330001133300111333022213555544455555646555566665777766655777766","37406152",""],[8,"3011111530112115302221553334445563344555666677577676775777777777","15204637",""],[8,"2222221022222110222241002222413022444330644455306777773066677330","75162403",""],[8,"0000111100001111203111152033335522334455633335556367355566677555","16035724",""],[8,"3300011230011112300332223333324435534444335336465556366657666666","35704261",""],[8,"0002111102021113022233332222333342665333426655337266553377777555","16370524",""],[8,"1111110211122202111112223111142233444452337445526677555567777775","62703514",""],[8,"1110002213104222133442225533442253364422577666627766666277666622","42735061",""]];
-/* 도전 50단계: 100개 중 2개에 1개씩 골라 5×5부터 8×8까지 고르게 올라가요 (모두 정답이 하나뿐인 문제) */
-const STAGES_BASE=STAGES_ALL.filter((_,i)=>i%2===1);
+/* 토끼 모험: 100개 중 2개에 1개씩 골라 5×5부터 8×8까지 고르게 올라가요 (모두 정답이 하나뿐인 문제) */
+/* 9×9 보너스 단계 20개(51~70단계): 모두 정답이 하나뿐이고, 생각해서 풀 수 있는 것만 골랐어요. 쉬운 것부터 어려운 순서예요 */
+const STAGES_9=[[9,"001122233041222233444225533444446533444666533466666633666667888666677888677777778","203168475","63"],[9,"001111222011113222044113332044433332044453366444553366444556666444776666884777666","570624831","46"],[9,"000112223400111123400111111404111555444116555447766655448886655888888555888888885","681402573","38"],[9,"000122223001122223001444433011444333511444333554443663557773333757773333777777888","142506837","63"],[9,"000001122000011122300044222356664222354444222555557772555557777555557888555557788","140358627","7"],[9,"001112333111112233114122333544144333544444333554446733554446733555547783555547788","024735168",""],[9,"000000122000000122300001124300561144355561144335551144337777774338777774338777774","086473152","0"],[9,"011122222011333222114333355114333355114433355444466555444466655447788885777888855","071863524","34"],[9,"000111222033111222033111222333441222335544622335446627335488627434446667444466667","031427586","5"],[9,"001112222001133322000133344500663444506663744506663777556677777556667777888667777","475861302","4"],[9,"011222344002223344002233444555534444555554446555444776555444666555848666558888866","130427586",""],[9,"001122333111122233422222233445222233455555633445576683444776788444477788444447778","024731586","5"],[9,"001122222311122222331122222334422555444222655447726655777776666777778886777788886","136027485","2"],[9,"001222222011132224011133444551133444555534444566644444566666447566666667666666888","302516847","7"],[9,"001111122000031122440433322444433332454466622455666667455555677555885577555885577","205186473","6"],[9,"011111122011111222333411222333442222333452222335552222355566627555666827555666877","203147586","5"],[9,"000112333000112243501112244500116444007666644007666884777888884778888884778888884","750314286","8"],[9,"001112223000412233004422533044465553044466555444667777446667777886667777886667777","368072415","8"],[9,"000111111023331111222311444225355446255555446255754466555777776555777778557777788","025146837","4"],[9,"001122233001122222001112222001122244001555544000556544770666644880666666888666666","864752031","7"]];
+const STAGES_BASE=STAGES_ALL.filter((_,i)=>i%2===1).concat(STAGES_9);
 /* 생각 난이도 순서(판 크기 안에서). 기록 키는 원래 번호(PID)로 저장해서 예전 기록이 그대로 이어져요 */
-const ORDER=[1,2,4,5,3,6,7,8,10,9,13,15,11,14,12,16,17,18,19,21,22,26,23,20,27,24,25,29,30,28,31,32,36,34,38,39,43,37,33,35,47,44,40,41,45,46,42,50,48,49];
+const ORDER=[1,2,4,5,3,6,7,8,10,9,13,15,11,14,12,16,17,18,19,21,22,26,23,20,27,24,25,29,30,28,31,32,36,34,38,39,43,37,33,35,47,44,40,41,45,46,42,50,48,49,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70];
 const STAGES=ORDER.map(i=>STAGES_BASE[i-1]),PID=k=>ORDER[k-1]||k;
 const NST=STAGES.length;
 const HINT_UNTIL=10;
 let mode='practice',stage=1,checks=0,mistakes=0;
-const TARGET={5:120,6:180,7:300,8:420};
+const TARGET={5:120,6:180,7:300,8:420,9:540};
 const fmt=x=>`${x/60|0}:${String(x%60).padStart(2,'0')}`;
 /* 100단계 기록 → 50단계 기록: 새 N단계 = 옛 2N단계, 모은 별 총합은 legacy로 보존 */
 function to50(p){
@@ -795,6 +799,8 @@ function to50(p){
 }
 let prog={open:1,stars:{}};
 try{const p=JSON.parse(localStorage.getItem('tk_prog')||'null');if(p&&!p.v100){p.v100=1;if(p.best)for(const k in p.best)if(k[0]==='c')delete p.best[k]}let q=p;if(q&&q.open>=1&&!q.v50)q=to50(q);if(q&&q.open>=1)prog={open:Math.min(NST,q.open),stars:q.stars||{},best:q.best||{},extra:q.extra||[],spent:q.spent||0,starSpent:q.starSpent||0,legacy:q.legacy|0,log:Array.isArray(q.log)?q.log:[],owned:(p&&p.shop===1&&Array.isArray(p.owned))?p.owned:[],shop:1}}catch(e){}
+if(NST>50&&(prog.stars[PID(50)]|0)>0&&(prog.open|0)<51)prog.open=51;
+if(NST>60&&(prog.stars[PID(60)]|0)>0&&(prog.open|0)<61)prog.open=61;
 const UNLOCK_COST=1;
 const GIVE_COST=1;
 const totalStarsEarned=()=>Object.values(prog.stars).reduce((a,b)=>a+b,0)+(prog.legacy|0);
@@ -822,13 +828,13 @@ function dailyPuzzle(){const orig=Math.random;Math.random=seeded(dayNum()*7919+2
 const cfg=()=>mode==='rush'?{n:rushSpec().n,guide:rushSpec().guide,name:'타임어택'}:mode==='daily'?{n:DAILY_N,guide:false,name:'오늘의 퍼즐'}:mode==='challenge'?{n:STAGES[stage-1][0],guide:false,name:`${stage}단계`}:LV[lv];
 const THEMES={
   christmas:{name:'크리스마스',p:'snow',acc:'santa',held:'gift',win:'메리 크리스마스!',sub:'메리 크리스마스! 토끼들에게 따뜻한 집을 찾아 주세요',sw:['#0f3b2e','#c41e33'],
-    colors:[['딸기','#ffb8bf'],['트리','#b6e2b4'],['금별','#ffe48f'],['눈꽃','#c4e0ff'],['귤','#ffcb96'],['쿠키','#dcc3a6'],['민트','#a8ebdc'],['포도','#cdb9f4']]},
+    colors:[['딸기','#ffb8bf'],['트리','#b6e2b4'],['금별','#ffe48f'],['눈꽃','#c4e0ff'],['귤','#ffcb96'],['쿠키','#dcc3a6'],['민트','#a8ebdc'],['포도','#cdb9f4'],['은종','#dfe3ea']]},
   spring:{name:'봄 꽃밭',p:'petal',acc:'flower',held:'carrot',win:'봄꽃 성공!',sub:'봄바람 살랑! 토끼들에게 꽃밭 집을 찾아 주세요',sw:['#fde7ef','#b5835a'],
-    colors:[['벚꽃','#ffd0de'],['새싹','#cdeeb0'],['개나리','#fff0a0'],['라일락','#e3d3fb'],['하늘','#c9e6ff'],['살구','#ffd6b0'],['민트','#bff0e0'],['흙','#e3cdb2']]},
+    colors:[['벚꽃','#ffd0de'],['새싹','#cdeeb0'],['개나리','#fff0a0'],['라일락','#e3d3fb'],['하늘','#c9e6ff'],['살구','#ffd6b0'],['민트','#bff0e0'],['흙','#e3cdb2'],['안개','#dcdfe6']]},
   ocean:{name:'바닷속',p:'bubble',acc:'goggle',held:'carrot',win:'바닷속 성공!',sub:'보글보글! 바닷속 토끼들에게 집을 찾아 주세요',sw:['#0b4f7a','#e3bd7e'],
-    colors:[['산호','#ffc4b5'],['해초','#b8e6b8'],['모래','#ffe7a8'],['물빛','#bfe3ff'],['조개','#f9d1ec'],['불가사리','#ffcf9a'],['파도','#a6ece0'],['진주','#ddd2f6']]},
+    colors:[['산호','#ffc4b5'],['해초','#b8e6b8'],['모래','#ffe7a8'],['물빛','#bfe3ff'],['조개','#f9d1ec'],['불가사리','#ffcf9a'],['파도','#a6ece0'],['진주','#ddd2f6'],['조약돌','#d9c3a5']]},
   night:{name:'밤하늘',p:'star',acc:'star',held:'carrot',win:'별빛 성공!',sub:'반짝반짝! 별빛 아래 토끼들에게 집을 찾아 주세요',sw:['#1b1f4b','#5a4ba3'],
-    colors:[['달빛','#fff0a8'],['은하','#cfd3ff'],['오로라','#b8f0d6'],['노을','#ffd0a8'],['보라','#e0cbff'],['밤하늘','#bcd8ff'],['분홍별','#ffc6dd'],['구름','#e2e2ec']]}
+    colors:[['달빛','#fff0a8'],['은하','#cfd3ff'],['오로라','#b8f0d6'],['노을','#ffd0a8'],['보라','#e0cbff'],['밤하늘','#bcd8ff'],['분홍별','#ffc6dd'],['구름','#e2e2ec'],['반딧불','#c9f0a8']]}
 };
 const ACC={
   santa:'<path d="M26 47Q40 6 82 16Q60 24 74 47Z" fill="#d62839" stroke="#5a4130" stroke-width="2.5" stroke-linejoin="round"/><rect x="23" y="41" width="54" height="11" rx="5.5" fill="#fff" stroke="#5a4130" stroke-width="2.5"/><circle cx="83" cy="16" r="7" fill="#fff" stroke="#5a4130" stroke-width="2.5"/>',
@@ -873,7 +879,7 @@ const rawWorn=()=>{const r={};for(const sl of SLOTS){const k=(skin.worn||{})[sl]
 function wornNow(w){w=w||skin.worn||{};const r={};for(const sl of SLOTS){const k=w[sl]||'';r[sl]=k&&owns(k)?k:''}const ts=TSLOT[TH().acc]||'head';if(skin.t&&!r[ts])r[ts]=TH().acc;return r}
 const composeAcc=r=>SLOTS.map(sl=>ACC[r[sl]]||'').join('');
 let COLORS=TH().colors;
-const PLAIN={"#ffb8bf": "분홍", "#b6e2b4": "초록", "#ffe48f": "노랑", "#c4e0ff": "하늘색", "#ffcb96": "주황", "#dcc3a6": "갈색", "#a8ebdc": "민트", "#cdb9f4": "보라", "#ffd0de": "분홍", "#cdeeb0": "연두", "#fff0a0": "노랑", "#e3d3fb": "보라", "#c9e6ff": "하늘색", "#ffd6b0": "주황", "#bff0e0": "민트", "#e3cdb2": "갈색", "#ffc4b5": "다홍", "#b8e6b8": "초록", "#ffe7a8": "노랑", "#bfe3ff": "하늘색", "#f9d1ec": "분홍", "#ffcf9a": "주황", "#a6ece0": "민트", "#ddd2f6": "보라", "#fff0a8": "노랑", "#cfd3ff": "파랑", "#b8f0d6": "민트", "#ffd0a8": "주황", "#e0cbff": "보라", "#bcd8ff": "하늘색", "#ffc6dd": "분홍", "#e2e2ec": "회색"},cn=k=>PLAIN[COLORS[k][1]]||COLORS[k][0];
+const PLAIN={"#ffb8bf": "분홍", "#b6e2b4": "초록", "#ffe48f": "노랑", "#c4e0ff": "하늘색", "#ffcb96": "주황", "#dcc3a6": "갈색", "#a8ebdc": "민트", "#cdb9f4": "보라", "#ffd0de": "분홍", "#cdeeb0": "연두", "#fff0a0": "노랑", "#e3d3fb": "보라", "#c9e6ff": "하늘색", "#ffd6b0": "주황", "#bff0e0": "민트", "#e3cdb2": "갈색", "#ffc4b5": "다홍", "#b8e6b8": "초록", "#ffe7a8": "노랑", "#bfe3ff": "하늘색", "#f9d1ec": "분홍", "#ffcf9a": "주황", "#a6ece0": "민트", "#ddd2f6": "보라", "#fff0a8": "노랑", "#cfd3ff": "파랑", "#b8f0d6": "민트", "#ffd0a8": "주황", "#e0cbff": "보라", "#bcd8ff": "하늘색", "#ffc6dd": "분홍", "#e2e2ec": "회색", "#dfe3ea": "회색", "#dcdfe6": "회색", "#d9c3a5": "갈색", "#c9f0a8": "연두"},cn=k=>PLAIN[COLORS[k][1]]||COLORS[k][0];
 
 function rabbitSVG(o={}){
   const eyes=o.sleep
@@ -1226,9 +1232,10 @@ function check(){
   }else if(mode==='challenge'){
     const pk=PID(stage),prevSt=prog.stars[pk]||0,firstClear=!(prevSt>0);prog.stars[pk]=Math.max(prog.stars[pk]||0,stars);if(stage<NST){if(stage>=prog.open)prog.open=stage+1;else if(!isOpen(stage+1))(prog.extra=prog.extra||[]).push(stage+1)}saveProg();
     pushRecord('stage','s'+PID(stage),Math.max(3,s),stars);
-    $('winTitle').textContent=stage===NST?`${NST}단계 모두 클리어!`:`${stage}단계 클리어!`;
+    const skipped=STAGES.filter((_,i)=>!((prog.stars[PID(i+1)]|0)>0)).length,allDone=skipped===0;
+    $('winTitle').textContent=stage===NST?(allDone?`${NST}단계 모두 클리어!`:`${NST}단계까지 왔어요!`):`${stage}단계 클리어!`;
     const gain=Math.max(0,stars-prevSt);
-    $('winMsg').innerHTML=winLines([detail+(recLn?'. '+recLn:'')+(stage<NST?'':' 마지막 단계까지 해냈어요!'),`<b>⭐ ${gain?`별 +${gain}개 · `:''}보유 별 ${walletStars()}개</b>`+(gain?'':'<br><small>이 단계는 이미 별을 받았어요. 더 많은 별을 받으면 늘어나요.</small>'),buyHint('star')]);
+    $('winMsg').innerHTML=winLines([detail+(recLn?'. '+recLn:'')+(stage<NST?'':(allDone?' 마지막 단계까지 해냈어요!':'')),`<b>⭐ ${gain?`별 +${gain}개 · `:''}보유 별 ${walletStars()}개</b>`+(gain?'':'<br><small>이 단계는 이미 별을 받았어요. 더 많은 별을 받으면 늘어나요.</small>'),(stage===NST?(allDone?`토끼 친구 ${FRIENDS.length}명을 모두 만났어요. 오늘의 퍼즐과 타임어택에도 도전해 보세요!`:`건너뛴 ${skipped}단계가 남아 있어요. 단계 목록에서 별이 없는 칸을 풀어 보세요.`):(STAGES[stage][0]!==STAGES[stage-1][0]?`다음 단계부터 <b>${STAGES[stage][0]}×${STAGES[stage][0]} 판</b>이에요. 더 커졌어요!`:'')),buyHint('star')].filter(Boolean));
     $('nextBtn').textContent=stage===NST?'단계 목록 보기':'다음 단계';syncStage();
     if(firstClear&&stage%5===0&&stage/5<=FRIENDS.length){const si=stage/5-1;setTimeout(()=>{if(won&&mode==='challenge')showStoryNew(si)},1900)}
   }else{
@@ -1378,7 +1385,7 @@ function checkAnswer(){
     yes.hidden=false;yes.textContent=`별 ${GIVE_COST}개 쓰고 정답 보기`;
   }else{
     $('giveTitle').textContent='별이 모자라요';
-    $('giveMsg').innerHTML='정답을 보려면 별 1개가 필요해요.<br>별은 <b>도전 50단계</b>에서 모을 수 있어요.<br>새 문제나 다시 풀기로 넘어가도 좋아요.';
+    $('giveMsg').innerHTML='정답을 보려면 별 1개가 필요해요.<br>별은 <b>토끼 모험</b>에서 모을 수 있어요.<br>새 문제나 다시 풀기로 넘어가도 좋아요.';
     yes.hidden=true;
   }
   $('giveOv').classList.add('on');
@@ -1418,7 +1425,7 @@ const setTool=t=>{tool=t;syncCursor();$('tRabbit').setAttribute('aria-pressed',t
 $('tRabbit').addEventListener('click',()=>setTool(2));$('tX').addEventListener('click',()=>setTool(1));
 $('tIcon').innerHTML=rabbitSVG();
 $('newBtn').addEventListener('click',()=>{initAudio();sfx('click');mode==='challenge'?openStages():mode==='daily'?openCal():newGame();tryInvite()});
-function syncModeChip(){document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode));$('modeChipTxt').textContent={challenge:'도전 50단계',daily:'오늘의 퍼즐',rush:'⏱ 타임어택',practice:'연습 게임'}[mode]||''}
+function syncModeChip(){document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode));$('modeChipTxt').textContent={challenge:'토끼 모험',daily:'오늘의 퍼즐',rush:'⏱ 타임어택',practice:'연습 게임'}[mode]||''}
 function setMode(m){
   rushStop();
   mode=m;try{localStorage.setItem('tk_lastMode',m)}catch(e){}syncModeChip();
@@ -1618,14 +1625,16 @@ function openStages(){
   STAGES.forEach(([n],i)=>{const k=i+1,st=prog.stars[PID(k)]||0,open=isOpen(k);
     if(n!==last){h+=`<div class="sg band">${n}×${n} 판 · ${k}~${k+STAGES.filter(x=>x[0]===n).length-1}단계</div>`;last=n}
     h+=`<button class="sg${st?' done':''}${k===stage?' cur':''}" data-k="${k}" ${open?'':'data-locked="1"'} aria-label="${k}단계${open?(st?`, 별 ${st}개`:''):`, 잠김, 당근 ${UNLOCK_COST}개로 열 수 있어요`}">${open?k:`🔒<small>${k}</small>`}${open?`<small>${st?'★'.repeat(st):'&nbsp;'}</small>`:''}</button>`});
-  $('sgrid').innerHTML=h;syncDexBtn();$('wipeBtn').textContent='도전 기록 지우기';$('stageOv').classList.add('on');
+  $('sgrid').innerHTML=h;$('doneBox').hidden=!(cleared>=NST&&STAGES.every((_,i)=>(prog.stars[PID(i+1)]|0)>0));syncDexBtn();$('wipeBtn').textContent='모험 기록 지우기';$('stageOv').classList.add('on');
 }
 $('sgrid').addEventListener('click',e=>{const b=e.target.closest('.sg[data-k]');if(!b||b.disabled)return;
   if(b.dataset.locked){askUnlock(+b.dataset.k);return}$('stageOv').classList.remove('on');if(mode!=='challenge'){mode='challenge'}goStage(+b.dataset.k)});
 $('stageClose').addEventListener('click',()=>{sfx('click');$('stageOv').classList.remove('on')});
+$('doneDaily').addEventListener('click',()=>{initAudio();sfx('click');$('stageOv').classList.remove('on');pickMode('daily')});
+$('doneRush').addEventListener('click',()=>{initAudio();sfx('click');$('stageOv').classList.remove('on');pickMode('rush')});
 $('stageOv').addEventListener('click',e=>{if(e.target.id==='stageOv')$('stageOv').classList.remove('on')});
 $('wipeBtn').addEventListener('click',()=>{
-  const b=$('wipeBtn');if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='한 번 더 누르면 도전 기록이 모두 지워져요';setTimeout(()=>{b.dataset.armed='';b.textContent='도전 기록 지우기'},4000);return}
+  const b=$('wipeBtn');if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='한 번 더 누르면 모험 기록이 모두 지워져요';setTimeout(()=>{b.dataset.armed='';b.textContent='모험 기록 지우기'},4000);return}
   b.dataset.armed='';prog={open:1,stars:{},best:{},extra:[],spent:0};saveProg();sfx('remove');stage=1;newGame();openStages()});
 $('resetBtn').addEventListener('click',()=>{initAudio();sfx('remove');restart();tryInvite()});
 $('retryBtn').addEventListener('click',()=>{sfx('click');$('failOv').classList.remove('on');restart();tryInvite()});
@@ -1688,7 +1697,7 @@ $('hideHowBtn').addEventListener('click',()=>{try{localStorage.setItem('tk_hideH
 const saved=loadCur();
 if(saved){
   const cnt=saved.cells.flat().filter(v=>v===2).length-(STAGES[saved.stage-1][3]||'').length;
-  $('resumeMsg').innerHTML=`도전 <b>${saved.stage}단계</b>를 풀던 중이에요.<br>토끼 ${cnt}마리를 놓았고 ${fmt(saved.el|0)} 지났어요.`;
+  $('resumeMsg').innerHTML=`모험 <b>${saved.stage}단계</b>를 풀던 중이에요.<br>토끼 ${cnt}마리를 놓았고 ${fmt(saved.el|0)} 지났어요.`;
   $('resumeNo').textContent=`${saved.stage}단계 다시 풀기`;
   $('resumeRabbit').innerHTML=rabbitSVG({carrot:true});$('resumeOv').classList.add('on');
 }else{
@@ -1722,7 +1731,7 @@ function showHome(){initAudio();sfx('click');drawHome();syncHmDex();$('home').cl
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){try{localStorage.setItem('tk_seen','1')}catch(e){}leaveHome();if(m==='rush'||mode!==m)setMode(m);else syncCover();syncModeChip()}
 $('homeBtn').addEventListener('click',showHome);
-const APP_VER='1.2.0',APP_BUILD='20261205-1';
+const APP_VER='1.2.0',APP_BUILD='20261206-1';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
 $('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
 $('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
@@ -1947,7 +1956,7 @@ async function drawRank(){
   try{
     let rows=[];
     const stTab=document.querySelector('.rtab[data-r=stage]');if(stTab)stTab.textContent=`${stage}단계 순위`;
-    if(rankTab==='stars'){sub.textContent=`도전 ${NST}단계에서 모은 별이 많은 순서예요`;
+    if(rankTab==='stars'){sub.textContent=`토끼 모험에서 모은 별이 많은 순서예요`;
       let q=await sb.from('star_rank').select('username,stars,cleared,total_sec').order('stars',{ascending:false}).order('cleared',{ascending:false}).order('total_sec',{ascending:true}).order('username').limit(30);
       if(q.error)q=await sb.from('star_rank').select('username,stars,cleared').order('stars',{ascending:false}).order('cleared',{ascending:false}).order('username').limit(30);
       rows=(q.data||[]).map(r=>[r.username,`★ ${r.stars} · ${r.cleared}단계`,`${r.stars}|${r.cleared}|${r.total_sec===undefined?'':r.total_sec}`])}
@@ -1955,7 +1964,7 @@ async function drawRank(){
       const{data}=await sb.from('rush_records').select('best,combo,profiles(username)').order('best',{ascending:false}).order('combo',{ascending:false}).order('updated_at').limit(30);
       rows=(data||[]).map(r=>[r.profiles?r.profiles.username:'?',`${r.best}판${r.combo>=3?` · 🔥×${r.combo}`:''}`,`${r.best}|${r.combo}`])}
     else{const isD=rankTab==='daily',key=isD?todayKey():'s'+PID(stage);
-      sub.textContent=isD?`${new Date().getMonth()+1}월 ${new Date().getDate()}일 오늘의 퍼즐, 빨리 푼 순서예요`:`도전 ${stage}단계, 빨리 푼 순서예요`;
+      sub.textContent=isD?`${new Date().getMonth()+1}월 ${new Date().getDate()}일 오늘의 퍼즐, 빨리 푼 순서예요`:`토끼 모험 ${stage}단계, 빨리 푼 순서예요`;
       let{data}=await sb.from('records').select('seconds,stars,profiles(username)').eq('kind',isD?'daily':'stage').in('key',isD?[key]:[key,String(PID(stage)*2)]).order('seconds').limit(60);
       if(!isD){const seen=new Set();data=(data||[]).filter(r=>{const n=r.profiles?r.profiles.username:'?';if(seen.has(n))return false;seen.add(n);return true})}
       data=(data||[]).slice(0,30);
@@ -2148,7 +2157,7 @@ function openBuy(k){
   const st=o[3]==='stamp',unit=st?'당근':'별',w=st?walletCarrots():walletStars(),need=o[2];
   {const w=wornNow();w[o[4]]=k;$('buyRab').innerHTML=rabbitSVG({worn:w})}
   if(w>=need){$('buyTitle').textContent=`${jo(o[1],'을','를')} 살까요?`;$('buyMsg').innerHTML=`${unit} <b>${need}개</b>를 써요.<br>지금 ${unit} ${w}개 → 남는 ${unit} ${w-need}개<br><small>지금 입은 옷에 입혀 본 모습이에요</small>`;$('buyYes').hidden=false;$('buyYes').textContent=`${unit} ${need}개로 사기`;$('buyNo').textContent='그만두기'}
-  else{$('buyTitle').textContent=`${unit}이 모자라요`;$('buyMsg').innerHTML=`${jo(o[1],'은','는')} ${unit} <b>${need}개</b>예요.<br>${unit} <b>${need-w}개</b>를 더 모으면 살 수 있어요.<br>`+(st?'당근은 오늘의 퍼즐에서 하루 1개씩 받아요.':'별은 도전 50단계에서 모아요.');$('buyYes').hidden=true;$('buyNo').textContent='닫기'}
+  else{$('buyTitle').textContent=`${unit}이 모자라요`;$('buyMsg').innerHTML=`${jo(o[1],'은','는')} ${unit} <b>${need}개</b>예요.<br>${unit} <b>${need-w}개</b>를 더 모으면 살 수 있어요.<br>`+(st?'당근은 오늘의 퍼즐에서 하루 1개씩 받아요.':'별은 토끼 모험에서 모아요.');$('buyYes').hidden=true;$('buyNo').textContent='닫기'}
   $('buyOv').classList.add('on');
 }
 $('buyYes').addEventListener('click',()=>{
