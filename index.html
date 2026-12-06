@@ -1578,7 +1578,7 @@ function rushFinish(){
 $('rushAgain').addEventListener('click',()=>{initAudio();sfx('place');rushBegin()});
 $('rushExit').addEventListener('click',()=>{sfx('click');$('rushOv').classList.remove('on');showHome()});
 $('rushRank').addEventListener('click',()=>{initAudio();sfx('click');rankTab='rush';openRank()});
-/* ---------- 이야기와 토끼 친구 (5단계 클리어마다 1개, 총 10개) ---------- */
+/* ---------- 이야기와 토끼 친구 (5단계 클리어마다 1개, 총 14개: 5~50단계는 집 찾기, 55~70단계는 큰 밭 이야기) ---------- */
 const FRIENDS=[
  ['콩이','#ffffff','단풍 숲','단풍 숲에서 아기 토끼 콩이가 길을 잃었어요.|"우리 집은 어디일까?"|울타리를 하나씩 따라가 보기로 했어요.'],
  ['보리','#f3d9bd','보리밭','보리밭에서 보리가 콩이를 만났어요.|"같이 집을 찾아보자!"|둘은 나란히 길을 나섰어요.'],
@@ -1589,7 +1589,11 @@ const FRIENDS=[
  ['호두','#e8d2b5','호두나무 길','호두나무 길에서 호두가 열매를 나눠 줬어요.|"배가 고프면 힘이 안 나잖아."|모두 함께 맛있게 먹었어요.'],
  ['별이','#fff3c4','별빛 연못','별빛 연못에 별이가 비춰 보였어요.|"저 불빛이 우리 집일지도 몰라!"|친구들이 반짝이는 길을 따라갔어요.'],
  ['달이','#e3eefb','은빛 호숫가','은빛 호숫가에서 달이가 기다리고 있었어요.|"조금만 더 가면 돼!"|아홉 친구가 마지막 힘을 냈어요.'],
- ['보름이','#fde2e8','토끼 마을','드디어 토끼 마을에 도착했어요.|보름이가 문을 활짝 열고 말했어요.|"어서 와! 모두의 집이야."']
+ ['보름이','#fde2e8','토끼 마을','드디어 토끼 마을에 도착했어요.|보름이가 문을 활짝 열고 말했어요.|"어서 와! 모두의 집이야."'],
+ ['솜이','#f2f7e4','큰 밭 입구','마을 뒤에 아주 큰 밭이 있었어요.|솜이가 문 앞에서 손을 흔들었어요.|"울타리가 아홉 칸이나 돼! 같이 가 보자."'],
+ ['율이','#ffdfc2','당근 언덕','당근 언덕에서 율이가 당근을 키우고 있었어요.|"큰 당근은 천천히 자라."|"서두르지 말고 한 칸씩 생각해 봐!"'],
+ ['노을이','#ffd2c4','노을 정원','노을 정원에서 노을이가 하늘을 보고 있었어요.|"오늘도 다들 열심히 걸었구나."|"이제 마지막 언덕만 남았어!"'],
+ ['한별이','#efe4ff','별빛 당근밭','별빛 당근밭에서 한별이가 기다리고 있었어요.|"열네 친구가 드디어 다 모였어!"|"다 같이 큰 당근 파티를 열자!"']
 ];
 const storyStage=i=>(i+1)*5;
 const storyOpen=i=>(prog.stars[PID(storyStage(i))]|0)>0||(prog.open|0)>storyStage(i);
@@ -1731,7 +1735,7 @@ function showHome(){initAudio();sfx('click');drawHome();syncHmDex();$('home').cl
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){try{localStorage.setItem('tk_seen','1')}catch(e){}leaveHome();if(m==='rush'||mode!==m)setMode(m);else syncCover();syncModeChip()}
 $('homeBtn').addEventListener('click',showHome);
-const APP_VER='1.2.0',APP_BUILD='20261206-1';
+const APP_VER='1.2.0',APP_BUILD='20261206-2';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
 $('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
 $('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
