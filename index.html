@@ -799,6 +799,7 @@ function to50(p){
 }
 let prog={open:1,stars:{}};
 try{const p=JSON.parse(localStorage.getItem('tk_prog')||'null');if(p&&!p.v100){p.v100=1;if(p.best)for(const k in p.best)if(k[0]==='c')delete p.best[k]}let q=p;if(q&&q.open>=1&&!q.v50)q=to50(q);if(q&&q.open>=1)prog={open:Math.min(NST,q.open),stars:q.stars||{},best:q.best||{},extra:q.extra||[],spent:q.spent||0,starSpent:q.starSpent||0,legacy:q.legacy|0,log:Array.isArray(q.log)?q.log:[],owned:(p&&p.shop===1&&Array.isArray(p.owned))?p.owned:[],shop:1}}catch(e){}
+prog.v100=1;prog.v50=1;/* 불러온 기록은 항상 '새 형식' 표시를 달아요. 없으면 서버에서 가져와 저장한 뒤 새로고침할 때 옛 100단계 기록으로 착각해 절반으로 줄여 읽어요 */
 if(NST>50&&(prog.stars[PID(50)]|0)>0&&(prog.open|0)<51)prog.open=51;
 if(NST>60&&(prog.stars[PID(60)]|0)>0&&(prog.open|0)<61)prog.open=61;
 const UNLOCK_COST=1;
@@ -1735,7 +1736,7 @@ function showHome(){initAudio();sfx('click');drawHome();syncHmDex();$('home').cl
 function leaveHome(){$('home').classList.remove('on');$('modeOv').classList.remove('on')}
 function pickMode(m){try{localStorage.setItem('tk_seen','1')}catch(e){}leaveHome();if(m==='rush'||mode!==m)setMode(m);else syncCover();syncModeChip()}
 $('homeBtn').addEventListener('click',showHome);
-const APP_VER='1.2.0',APP_BUILD='20261206-2';
+const APP_VER='1.2.0',APP_BUILD='20261208-1';
 $('hmVer').textContent='v'+APP_VER;$('infoVer').textContent=APP_VER;$('infoBuild').textContent=APP_BUILD;
 $('hmInfo').addEventListener('click',()=>{initAudio();sfx('click');$('infoOv').classList.add('on')});
 $('infoClose').addEventListener('click',()=>{sfx('click');$('infoOv').classList.remove('on')});
@@ -1925,7 +1926,7 @@ async function restoreFromRecords(){
     if(ch){try{localStorage.setItem('tk_prog',JSON.stringify(prog));localStorage.setItem('tk_daily',JSON.stringify(daily))}catch(e){}if(typeof refreshAfterRestore==='function')refreshAfterRestore()}
   }catch(e){}
 }
-function refreshAfterRestore(){try{if($('skinOv').classList.contains('on'))openSkin()}catch(e){}}
+function refreshAfterRestore(){try{if($('skinOv').classList.contains('on'))openSkin()}catch(e){}try{syncHmDex();syncDexBtn()}catch(e){}}
 async function pullState(){
   if(!sb||!me)return;
   await restoreFromRecords();
